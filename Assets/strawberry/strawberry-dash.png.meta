@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: 0538406a7d00251408a2f88488878bf4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 769472882840351721
+    second: strawberry-dash_0
+  - first:
+      213: 665688991447642078
+    second: strawberry-dash_1
+  - first:
+      213: 1300394410231536150
+    second: strawberry-dash_2
+  - first:
+      213: -1188755576010074223
+    second: strawberry-dash_3
+  - first:
+      213: -5780303154180806279
+    second: strawberry-dash_4
+  - first:
+      213: 439004215968392636
+    second: strawberry-dash_5
+  - first:
+      213: -4494889550727711635
+    second: strawberry-dash_6
+  - first:
+      213: -5781542299166895612
+    second: strawberry-dash_7
+  - first:
+      213: -7126069308144227646
+    second: strawberry-dash_8
+  - first:
+      213: -1948883181768420524
+    second: strawberry-dash_9
+  - first:
+      213: 2353780566758283988
+    second: strawberry-dash_10
+  - first:
+      213: -5451485721287624063
+    second: strawberry-dash_11
+  - first:
+      213: 7163800474689087011
+    second: strawberry-dash_12
+  - first:
+      213: -538576429996069229
+    second: strawberry-dash_13
+  - first:
+      213: 8259086467180649406
+    second: strawberry-dash_14
+  - first:
+      213: 6852434603829245658
+    second: strawberry-dash_15
+  - first:
+      213: -7590118335531129661
+    second: strawberry-dash_16
+  - first:
+      213: -687027619312533395
+    second: strawberry-dash_17
+  - first:
+      213: 2589695775907377843
+    second: strawberry-dash_18
+  - first:
+      213: 6508840043340068407
+    second: strawberry-dash_19
+  - first:
+      213: 8630331019783704460
+    second: strawberry-dash_20
+  - first:
+      213: -4768976870839560435
+    second: strawberry-dash_21
+  - first:
+      213: 5570203293811209345
+    second: strawberry-dash_22
+  - first:
+      213: -619978517862068
+    second: strawberry-dash_23
+  - first:
+      213: -1394561714557737396
+    second: strawberry-dash_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: strawberry-dash_0
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1074
+        width: 171
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3bef59287bdaa00800000000000000
+      internalID: 769472882840351721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 1074
+        width: 170
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edfef1a5c900d3900800000000000000
+      internalID: 665688991447642078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_2
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 1063
+        width: 170
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a11c983ddeb0210800000000000000
+      internalID: 1300394410231536150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_3
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 1063
+        width: 155
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19797271a11b08fe0800000000000000
+      internalID: -1188755576010074223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_4
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 1075
+        width: 156
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979abf818ec38cfa0800000000000000
+      internalID: -5780303154180806279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_5
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 818
+        width: 152
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5e1bb2208a71600800000000000000
+      internalID: 439004215968392636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_6
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 810
+        width: 148
+        height: 180
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d647240c4c1fe91c0800000000000000
+      internalID: -4494889550727711635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_7
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 807
+        width: 155
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402134c29e5d3cfa0800000000000000
+      internalID: -5781542299166895612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_8
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 819
+        width: 164
+        height: 175
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2caef3348bd1b1d90800000000000000
+      internalID: -7126069308144227646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_9
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 814
+        width: 172
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453d5f1621d24f4e0800000000000000
+      internalID: -1948883181768420524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_10
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 551
+        width: 167
+        height: 182
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da58d064fe4aa020800000000000000
+      internalID: 2353780566758283988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_11
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 551
+        width: 158
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a7984ae9e6854b0800000000000000
+      internalID: -5451485721287624063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_12
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 563
+        width: 157
+        height: 174
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3262e97839eea6360800000000000000
+      internalID: 7163800474689087011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_13
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 562
+        width: 157
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39eafa527979688f0800000000000000
+      internalID: -538576429996069229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_14
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 559
+        width: 159
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebbd985226b2e9270800000000000000
+      internalID: 8259086467180649406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_15
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 294
+        width: 159
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad636d767fcb81f50800000000000000
+      internalID: 6852434603829245658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_16
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 294
+        width: 159
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4ec77869b7aa690800000000000000
+      internalID: -7590118335531129661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_17
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 303
+        width: 156
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d608eff25003776f0800000000000000
+      internalID: -687027619312533395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_18
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 306
+        width: 171
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b2f94f569270f320800000000000000
+      internalID: 2589695775907377843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_19
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 295
+        width: 171
+        height: 186
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7367f1bb88b045a50800000000000000
+      internalID: 6508840043340068407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_20
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 39
+        width: 156
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f0e38465815c770800000000000000
+      internalID: 8630331019783704460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_21
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 47
+        width: 156
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07dd879dc031ddb0800000000000000
+      internalID: -4768976870839560435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_22
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 51
+        width: 155
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 184f35e22665d4d40800000000000000
+      internalID: 5570203293811209345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_23
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 46
+        width: 151
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c49aca0022ccdfff0800000000000000
+      internalID: -619978517862068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: strawberry-dash_24
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 42
+        width: 152
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c462d62628585ace0800000000000000
+      internalID: -1394561714557737396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5ebe1a4bb4702d143af7a37a43511ef4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      strawberry-dash_0: 769472882840351721
+      strawberry-dash_1: 665688991447642078
+      strawberry-dash_10: 2353780566758283988
+      strawberry-dash_11: -5451485721287624063
+      strawberry-dash_12: 7163800474689087011
+      strawberry-dash_13: -538576429996069229
+      strawberry-dash_14: 8259086467180649406
+      strawberry-dash_15: 6852434603829245658
+      strawberry-dash_16: -7590118335531129661
+      strawberry-dash_17: -687027619312533395
+      strawberry-dash_18: 2589695775907377843
+      strawberry-dash_19: 6508840043340068407
+      strawberry-dash_2: 1300394410231536150
+      strawberry-dash_20: 8630331019783704460
+      strawberry-dash_21: -4768976870839560435
+      strawberry-dash_22: 5570203293811209345
+      strawberry-dash_23: -619978517862068
+      strawberry-dash_24: -1394561714557737396
+      strawberry-dash_3: -1188755576010074223
+      strawberry-dash_4: -5780303154180806279
+      strawberry-dash_5: 439004215968392636
+      strawberry-dash_6: -4494889550727711635
+      strawberry-dash_7: -5781542299166895612
+      strawberry-dash_8: -7126069308144227646
+      strawberry-dash_9: -1948883181768420524
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
