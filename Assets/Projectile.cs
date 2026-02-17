@@ -3,33 +3,29 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     public float speed = 10f;
-    public float lifetime = 2f;
+    public int damage = 1;
 
-    private Rigidbody2D rb;
+    private float direction;
 
-    void Awake()
+    public void Launch(float dir)
     {
-        rb = GetComponent<Rigidbody2D>();
+        direction = dir;
+        Destroy(gameObject, 3f);
     }
 
-    void Start()
+    void Update()
     {
-        Destroy(gameObject, lifetime);
+        transform.Translate(Vector2.right * direction * speed * Time.deltaTime);
     }
 
-    public void Launch(float direction)
+    void OnTriggerEnter2D(Collider2D other)
     {
-        rb.velocity = new Vector2(direction * speed, 0f);
-    }
+        Enemy enemy = other.GetComponent<Enemy>();
 
-    void OnTriggerEnter2D(Collider2D collision)
-    {
-        EnemyPatrol enemy = collision.GetComponent<EnemyPatrol>();
         if (enemy != null)
         {
-            enemy.TakeDamage(1);
+            enemy.TakeDamage(damage);
+            Destroy(gameObject);
         }
-
-        Destroy(gameObject);
     }
 }

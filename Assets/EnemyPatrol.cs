@@ -2,59 +2,65 @@ using UnityEngine;
 
 public class EnemyPatrol : MonoBehaviour
 {
-    [Header("Patrol")]
+    public Transform leftPoint;
+    public Transform rightPoint;
     public float moveSpeed = 2f;
-    public float patrolDistance = 2f;
+    public float chaseRange = 4f;
 
-    [Header("Health")]
-    public int health = 3;
-
-    private Vector3 startPosition;
+    private Transform player;
+    private Rigidbody2D rb;
     private bool movingRight = true;
-    private SpriteRenderer sr;
 
     void Start()
     {
-        startPosition = transform.position;
-        sr = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+        player = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
-    void Update()
+    void FixedUpdate()
     {
-        Patrol();
+        float distanceToPlayer = Vector2.Distance(transform.position, player.position);
+
+        if (distanceToPlayer < chaseRange)
+        {
+            ChasePlayer();
+        }
+        else
+        {
+            Patrol();
+        }
+
+        ClampPosition();
     }
 
     void Patrol()
     {
         if (movingRight)
         {
-            transform.Translate(Vector2.right * moveSpeed * Time.deltaTime);
+            rb.linearVelocity = new Vector2(moveSpeed, rb.linearVelocity.y);
 
-            if (transform.position.x >= startPosition.x + patrolDistance)
-            {
+            if (transform.position.x >= rightPoint.position.x)
                 movingRight = false;
-                sr.flipX = true;
-            }
         }
         else
         {
-            transform.Translate(Vector2.left * moveSpeed * Time.deltaTime);
+            rb.linearVelocity = new Vector2(-moveSpeed, rb.linearVelocity.y);
 
-            if (transform.position.x <= startPosition.x - patrolDistance)
-            {
+            if (transform.position.x <= leftPoint.position.x)
                 movingRight = true;
-                sr.flipX = false;
-            }
         }
     }
 
-    public void TakeDamage(int damage)
+    void ChasePlayer()
     {
-        health -= damage;
+        float direction = Mathf.Sign(player.position.x - transform.position.x);
+        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
+    }
 
-        if (health <= 0)
-        {
-            Destroy(gameObject);
-        }
+    void ClampPosition()
+    {
+        Vector3 pos = transform.position;
+        pos.x = Mathf.Clamp(pos.x, leftPoint.position.x, rightPoint.position.x);
+        transform.position = pos;
     }
 }
