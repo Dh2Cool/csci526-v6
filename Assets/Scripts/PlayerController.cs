@@ -3,6 +3,11 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [Header("Clone Settings")]
+    public bool isActive = true;
+    public bool isOriginal = true;
+
+    [Header("Movement Settings")]
     public float moveSpeed = 5f;
     public float jumpForce = 10f;
 
@@ -12,7 +17,6 @@ public class PlayerController : MonoBehaviour
     private float moveInput;
     private bool isGrounded = false;
     private float facingDirection = 1f;
-
 
     public InventoryManager inventory;
     public Gun gun;
@@ -25,17 +29,37 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Ground check
+        // --- VISUAL DEBUG: Gray = Inactive, White = Active ---
+        if (isActive)
+        {
+            sr.color = Color.white;
+        }
+        else
+        {
+            sr.color = Color.gray;
+        }
+
+        // --- GROUND CHECK (Using linearVelocity) ---
         isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.01f;
     }
 
     void FixedUpdate()
     {
+        if (!isActive)
+        {
+            // Stop horizontal movement, keep vertical gravity
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+        }
+
+        // Apply movement
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (!isActive) return;
+
         moveInput = context.ReadValue<float>();
 
         if (moveInput > 0)
@@ -48,48 +72,34 @@ public class PlayerController : MonoBehaviour
             sr.flipX = true;
             facingDirection = -1f;
         }
-
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
+        if (!isActive) return;
+
         if (context.performed && isGrounded)
         {
+            // Jump using linearVelocity
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
     }
-  
 
-    public void OnSwitchWeapon(InputAction.CallbackContext context)
+    public void OnClone(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        // Only the ACTIVE player can initiate the clone swap
+        if (context.performed && isActive)
         {
-            inventory.ToggleGun();
-        }
-    }
-    public void OnFire(InputAction.CallbackContext context)
-    {
-        if (context.performed && inventory.IsGunActive())
-        {
-            gun.Fire(facingDirection);
-        }
-    }
-    public int health = 5;
-
-    public void TakeDamage(int amount)
-    {
-        health -= amount;
-
-        Debug.Log("PLAYER HEALTH: " + health);
-
-        if (health <= 0)
-        {
-            Debug.Log("PLAYER DIED");
-            transform.position = Vector3.zero;
-            health = 5;
+            Debug.Log($"{gameObject.name} pressed Shift. Requesting Clone/Swap.");
+            CloneManager.Instance.HandleCloneInput(this);
         }
     }
 
+    // ... (Keep your Weapon and Damage methods the same) ...
 
-
+    public void SetActiveState(bool state)
+    {
+        isActive = state;
+        if (!state) moveInput = 0; // Stop running animation/logic
+    }
 }
