@@ -3,58 +3,57 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    [Header("Clone Settings")]
+    [Header("Movement")]
+    public float moveSpeed = 6f;
+    public float jumpForce = 12f;
+
+    [Header("State")]
     public bool isActive = true;
     public bool isOriginal = true;
 
-    [Header("Movement Settings")]
-    public float moveSpeed = 5f;
-    public float jumpForce = 10f;
+    [Header("Health")]
+    public int maxHealth = 3;
 
+    private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
 
     private float moveInput;
-    private bool isGrounded = false;
-    private float facingDirection = 1f;
-
-    public InventoryManager inventory;
-    public Gun gun;
+    private bool isGrounded;
+    private PlayerInput playerInput;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        playerInput = GetComponent<PlayerInput>();
+    }
+    void Start()
+    {
+        currentHealth = maxHealth;
     }
 
     void Update()
     {
-        // --- VISUAL DEBUG: Gray = Inactive, White = Active ---
-        if (isActive)
-        {
-            sr.color = Color.white;
-        }
-        else
-        {
-            sr.color = Color.gray;
-        }
+        // Visual indicator for active player
+        sr.color = isActive ? Color.white : Color.gray;
 
-        // --- GROUND CHECK (Using linearVelocity) ---
-        isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.01f;
+        // Simple grounded check
+        isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
     }
 
     void FixedUpdate()
     {
         if (!isActive)
         {
-            // Stop horizontal movement, keep vertical gravity
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
             return;
         }
 
-        // Apply movement
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
+
+    // -------- INPUT --------
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -62,16 +61,8 @@ public class PlayerController : MonoBehaviour
 
         moveInput = context.ReadValue<float>();
 
-        if (moveInput > 0)
-        {
-            sr.flipX = false;
-            facingDirection = 1f;
-        }
-        else if (moveInput < 0)
-        {
-            sr.flipX = true;
-            facingDirection = -1f;
-        }
+        if (moveInput > 0) sr.flipX = false;
+        if (moveInput < 0) sr.flipX = true;
     }
 
     public void OnJump(InputAction.CallbackContext context)
@@ -80,26 +71,47 @@ public class PlayerController : MonoBehaviour
 
         if (context.performed && isGrounded)
         {
-            // Jump using linearVelocity
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
     }
 
     public void OnClone(InputAction.CallbackContext context)
     {
-        // Only the ACTIVE player can initiate the clone swap
-        if (context.performed && isActive)
+        if (!isActive) return;
+
+        if (context.performed)
         {
-            Debug.Log($"{gameObject.name} pressed Shift. Requesting Clone/Swap.");
             CloneManager.Instance.HandleCloneInput(this);
         }
     }
 
-    // ... (Keep your Weapon and Damage methods the same) ...
+    // -------- HEALTH --------
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        Debug.Log($"{gameObject.name} took damage. HP: {currentHealth}");
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
+    void Die()
+    {
+        Debug.Log($"{gameObject.name} died.");
+        Destroy(gameObject);
+    }
+
+    // -------- ACTIVE STATE --------
 
     public void SetActiveState(bool state)
     {
         isActive = state;
-        if (!state) moveInput = 0; // Stop running animation/logic
+        moveInput = 0;
+
+        if (playerInput != null)
+            playerInput.enabled = state;
     }
 }

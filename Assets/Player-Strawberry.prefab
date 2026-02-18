@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 6978972240381887703}
   - component: {fileID: 2386998324410042159}
   - component: {fileID: 8598283933274386287}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player-Strawberry
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -264,13 +264,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ccd8a8de1a22a45b0a94e653005cbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  isActive: 1
-  isOriginal: 1
   moveSpeed: 6
   jumpForce: 12
-  inventory: {fileID: 8489731696639712782}
-  gun: {fileID: 3523565646775934822}
-  health: 3
+  isActive: 1
+  isOriginal: 1
+  maxHealth: 3
 --- !u!114 &8598283933274386287
 MonoBehaviour:
   m_ObjectHideFlags: 0

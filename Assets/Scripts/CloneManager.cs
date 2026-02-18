@@ -1,84 +1,98 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CloneManager : MonoBehaviour
 {
-    public static CloneManager Instance; // Singleton for easy access
+    public static CloneManager Instance;
 
-    public GameObject playerPrefab; // Drag your Player Prefab here
+    [Header("Clone Settings")]
+    public GameObject clonePrefab;
+    public float cloneDuration = 15f;
 
-    [Header("Current State")]
-    public PlayerController originalPlayer;
-    public PlayerController activeClone;
-
-    private bool cloneIsDead = false; // "If one clone dies you can't clone again"
+    private PlayerController originalPlayer;
+    private PlayerController clonePlayer;
+    private float swapCooldown = 0.2f;
+    private float lastSwapTime = -1f;
+    private float timer;
+    private bool cloneExists = false;
 
     void Awake()
     {
         Instance = this;
     }
 
-    public void HandleCloneInput(PlayerController currentPlayer)
+    public void HandleCloneInput(PlayerController caller)
     {
-        // Scenario 1: No clone exists yet. Create one.
-        if (activeClone == null && !cloneIsDead)
+        if (Time.time - lastSwapTime < swapCooldown)
+            return;
+
+        lastSwapTime = Time.time;
+        // If no clone exists → spawn one
+        if (!cloneExists)
         {
-            SpawnClone(currentPlayer.transform.position);
+            SpawnClone(caller);
         }
-        // Scenario 2: Clone exists. Swap control.
-        else if (activeClone != null)
+        // If clone exists → swap control
+        else
         {
             SwapControl();
         }
     }
 
-    void SpawnClone(Vector3 spawnOrigin)
+    void SpawnClone(PlayerController original)
     {
-        // Spawn slightly to the right so they don't overlap
-        Vector3 spawnPos = spawnOrigin + new Vector3(1.5f, 0, 0);
+        originalPlayer = original;
 
-        GameObject newObj = Instantiate(playerPrefab, spawnPos, Quaternion.identity);
-        activeClone = newObj.GetComponent<PlayerController>();
+        GameObject cloneObj = Instantiate(
+            clonePrefab,
+            original.transform.position + Vector3.right * 1.5f,
+            Quaternion.identity
+        );
 
-        // Setup the clone
-        activeClone.isOriginal = false;
+        clonePlayer = cloneObj.GetComponent<PlayerController>();
 
-        // Switch control to the new clone immediately
+        clonePlayer.isOriginal = false;
+
         originalPlayer.SetActiveState(false);
-        activeClone.SetActiveState(true);
+        clonePlayer.SetActiveState(true);
+
+        timer = cloneDuration;
+        cloneExists = true;
     }
 
     void SwapControl()
     {
-        if (originalPlayer.isActive)
+        if (originalPlayer == null || clonePlayer == null) return;
+
+        bool originalIsActive = originalPlayer.isActive;
+
+        originalPlayer.SetActiveState(!originalIsActive);
+        clonePlayer.SetActiveState(originalIsActive);
+    }
+
+    void Update()
+    {
+        if (!cloneExists) return;
+
+        timer -= Time.deltaTime;
+
+        if (timer <= 0)
         {
-            // Switch to Clone
-            originalPlayer.SetActiveState(false);
-            activeClone.SetActiveState(true);
-        }
-        else
-        {
-            // Switch to Original
-            activeClone.SetActiveState(false);
-            originalPlayer.SetActiveState(true);
+            DestroyClone();
         }
     }
 
-    public void OnPlayerDied(PlayerController deadPlayer)
+    void DestroyClone()
     {
-        if (deadPlayer.isOriginal)
+        if (clonePlayer != null)
         {
-            Debug.Log("GAME OVER - Original Died");
-            // Add Scene Reload logic here
+            Destroy(clonePlayer.gameObject);
         }
-        else
-        {
-            Debug.Log("CLONE DIED - Ability Locked");
-            activeClone = null;
-            cloneIsDead = true; // Lock the ability
 
-            // Force control back to original
-            if (originalPlayer != null)
-                originalPlayer.SetActiveState(true);
+        if (originalPlayer != null)
+        {
+            originalPlayer.SetActiveState(true);
         }
+
+        cloneExists = false;
     }
 }
