@@ -1,97 +1,104 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class Enemy : MonoBehaviour
 {
-    [Header("Stats")]
-    public int maxHealth = 5;
-    public int contactDamage = 1;
-    public float damageCooldown = 1f;
+    [Header("Follow Settings")]
+    public float moveSpeed = 2.5f;
+    public float followDistance = 6f;
 
-    [Header("Chase Settings")]
-    public float detectionRange = 5f;
-    public float chaseSpeed = 3f;
+    [Header("Ground / Platform Check")]
+    public LayerMask groundLayer;
+    public Transform groundCheck;                 // place at enemy feet
+    public Vector2 groundCheckSize = new Vector2(0.6f, 0.15f);
+    public float groundCastDistance = 0.15f;
 
-    [Header("Health Bar")]
-    public Transform healthBarFill;   // <-- THIS is what shows in Inspector
+    [Header("Target")]
+    public Transform player;                      // assign in inspector (Player transform)
 
-    private int currentHealth;
-    private float lastDamageTime;
-    private Transform player;
-    private SpriteRenderer sr;
-    private Color originalColor;
+    private Rigidbody2D rb;
+    private Collider2D enemyCol;
 
-    void Start()
+    private Collider2D myPlatform;
+    private Collider2D playerPlatform;
+
+    private void Awake()
     {
-        currentHealth = maxHealth;
+        rb = GetComponent<Rigidbody2D>();
+        enemyCol = GetComponent<Collider2D>();
 
-        GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
-            player = playerObj.transform;
+        // Physics safety (prevents tunneling through platforms)
+        rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.freezeRotation = true;
 
-        sr = GetComponent<SpriteRenderer>();
-        originalColor = sr.color;
+        // IMPORTANT: enemy collider must NOT be trigger
+        enemyCol.isTrigger = false;
     }
 
-    void Update()
+    private void Update()
     {
-        ChasePlayer();
-        UpdateHealthBar();
-    }
+        if (player == null || groundCheck == null) return;
 
-    void ChasePlayer()
-    {
-        if (player == null) return;
+        myPlatform = GetPlatformBelow(groundCheck.position);
+        playerPlatform = GetPlatformBelow(player.position);
 
-        float distance = Vector2.Distance(transform.position, player.position);
+        // Follow only if:
+        // 1) both have a platform below
+        // 2) it's the same platform collider
+        // 3) player is within follow distance
+        bool samePlatform = (myPlatform != null && playerPlatform != null && myPlatform == playerPlatform);
+        float dist = Vector2.Distance(transform.position, player.position);
 
-        if (distance <= detectionRange)
+        if (samePlatform && dist <= followDistance)
         {
-            Vector2 dir = (player.position - transform.position).normalized;
-            transform.position += (Vector3)dir * chaseSpeed * Time.deltaTime;
+            FollowPlayer();
+        }
+        else
+        {
+            // stop horizontal movement, keep vertical physics
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
         }
     }
 
-    public void TakeDamage(int amount)
+    private void FollowPlayer()
     {
-        currentHealth -= amount;
+        float dir = Mathf.Sign(player.position.x - transform.position.x);
 
-        StartCoroutine(FlashRed());
-
-        if (currentHealth <= 0)
-        {
-            Destroy(gameObject);
-        }
+        // Move only on X axis
+        rb.linearVelocity = new Vector2(dir * moveSpeed, rb.linearVelocity.y);
     }
 
-    System.Collections.IEnumerator FlashRed()
+    private Collider2D GetPlatformBelow(Vector2 pos)
     {
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.15f);
-        sr.color = originalColor;
+        // BoxCast down to find the specific collider directly under this object
+        RaycastHit2D hit = Physics2D.BoxCast(
+            pos,
+            groundCheckSize,
+            0f,
+            Vector2.down,
+            groundCastDistance,
+            groundLayer
+        );
+
+        return hit.collider;
     }
 
-    void OnTriggerStay2D(Collider2D other)
+#if UNITY_EDITOR
+    private void OnDrawGizmosSelected()
     {
-        PlayerController p = other.GetComponent<PlayerController>();
-
-        if (p != null)
-        {
-            if (Time.time > lastDamageTime + damageCooldown)
-            {
-                p.TakeDamage(contactDamage);
-                lastDamageTime = Time.time;
-            }
-        }
+        if (groundCheck == null) return;
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(groundCheck.position, groundCheckSize);
     }
+#endif
 
-    void UpdateHealthBar()
+    // ---- If you already have health/damage on enemy, keep your existing methods below ----
+    public int health = 3;
+
+    public void TakeDamage(int dmg)
     {
-        if (healthBarFill != null)
-        {
-            float percent = (float)currentHealth / maxHealth;
-
-            healthBarFill.localScale = new Vector3(percent, 1f, 1f);
-            healthBarFill.localPosition = new Vector3(-(1 - percent) * 0.5f, 0f, 0f);
-        }
+        health -= dmg;
+        if (health <= 0) Destroy(gameObject);
     }
 }
