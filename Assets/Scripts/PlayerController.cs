@@ -111,7 +111,7 @@ public class PlayerController : MonoBehaviour
         isActive = state;
         moveInput = 0;
 
-        if (playerInput != null)
-            playerInput.enabled = state;
+       // if (playerInput != null)
+          //  playerInput.enabled = state;
     }
 }

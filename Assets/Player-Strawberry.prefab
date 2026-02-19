@@ -374,6 +374,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 6a9bed93-7d1d-449f-87fa-38e726f3b5ee
     m_ActionName: 'Player/Clone[/Keyboard/leftShift]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 0
+    m_ActionId: 89c3ec39-d001-4d9a-89a7-7dc0d226f4a4
+    m_ActionName: 'Player/Swing[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

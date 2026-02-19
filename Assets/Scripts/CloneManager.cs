@@ -10,10 +10,13 @@ public class CloneManager : MonoBehaviour
 
     private PlayerController originalPlayer;
     private PlayerController clonePlayer;
-    private float swapCooldown = 0.2f;
-    private float lastSwapTime = -1f;
+
     private float timer;
     private bool cloneExists = false;
+    private bool isDestroying = false;
+
+    private float swapCooldown = 0.2f;
+    private float lastSwapTime = -1f;
 
     void Awake()
     {
@@ -22,34 +25,36 @@ public class CloneManager : MonoBehaviour
 
     public void HandleCloneInput(PlayerController caller)
     {
+        if (isDestroying) return;
+
         if (Time.time - lastSwapTime < swapCooldown)
             return;
 
         lastSwapTime = Time.time;
-        // If no clone exists → spawn one
+
         if (!cloneExists)
         {
-            SpawnClone(caller);
+            if (caller.isOriginal)
+                SpawnClone(caller);
         }
-        // If clone exists → swap control
         else
         {
             SwapControl();
         }
     }
 
-    void SpawnClone(PlayerController original)
+    void SpawnClone(PlayerController caller)
     {
-        originalPlayer = original;
+        if (originalPlayer == null)
+            originalPlayer = caller;
 
         GameObject cloneObj = Instantiate(
             clonePrefab,
-            original.transform.position + Vector3.right * 1.5f,
+            originalPlayer.transform.position + Vector3.right * 1.5f,
             Quaternion.identity
         );
 
         clonePlayer = cloneObj.GetComponent<PlayerController>();
-
         clonePlayer.isOriginal = false;
 
         originalPlayer.SetActiveState(false);
@@ -57,16 +62,17 @@ public class CloneManager : MonoBehaviour
 
         timer = cloneDuration;
         cloneExists = true;
+        isDestroying = false;
     }
 
     void SwapControl()
     {
         if (originalPlayer == null || clonePlayer == null) return;
 
-        bool originalIsActive = originalPlayer.isActive;
+        bool cloneIsActive = clonePlayer.isActive;
 
-        originalPlayer.SetActiveState(!originalIsActive);
-        clonePlayer.SetActiveState(originalIsActive);
+        clonePlayer.SetActiveState(!cloneIsActive);
+        originalPlayer.SetActiveState(cloneIsActive);
     }
 
     void Update()
@@ -75,24 +81,34 @@ public class CloneManager : MonoBehaviour
 
         timer -= Time.deltaTime;
 
-        if (timer <= 0)
+        if (timer <= 0f)
         {
-            DestroyClone();
+            ForceDestroyClone();
         }
     }
 
-    void DestroyClone()
+    void ForceDestroyClone()
     {
-        if (clonePlayer != null)
-        {
-            Destroy(clonePlayer.gameObject);
-        }
+        if (clonePlayer == null) return;
 
+        isDestroying = true;
+        cloneExists = false;
+
+        // ALWAYS restore original control first
         if (originalPlayer != null)
         {
             originalPlayer.SetActiveState(true);
+
+            Rigidbody2D rb = originalPlayer.GetComponent<Rigidbody2D>();
+            if (rb != null)
+                rb.linearVelocity = Vector2.zero;
         }
 
-        cloneExists = false;
+        clonePlayer.SetActiveState(false);
+
+        Destroy(clonePlayer.gameObject);
+        clonePlayer = null;
+
+        isDestroying = false;
     }
 }
