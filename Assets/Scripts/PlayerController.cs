@@ -42,16 +42,23 @@ public class PlayerController : MonoBehaviour
         isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
     }
 
+    //void FixedUpdate()
+    //{
+    //    if (!isActive)
+    //    {
+    //        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+    //        return;
+    //    }
+
+    //    rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+    //}
     void FixedUpdate()
     {
-        if (!isActive)
-        {
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-            return;
-        }
+        if (!isActive) return;
 
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
+
 
     // -------- INPUT --------
 
@@ -101,17 +108,51 @@ public class PlayerController : MonoBehaviour
     void Die()
     {
         Debug.Log($"{gameObject.name} died.");
+
+        if (CloneManager.Instance != null)
+            CloneManager.Instance.NotifyCloneDied(this);
+
         Destroy(gameObject);
     }
 
     // -------- ACTIVE STATE --------
 
+    //public void SetActiveState(bool state)
+    //{
+    //    isActive = state;
+    //    moveInput = 0;
+
+    //   // if (playerInput != null)
+    //      //  playerInput.enabled = state;
+    //}
     public void SetActiveState(bool state)
     {
         isActive = state;
         moveInput = 0;
 
-       // if (playerInput != null)
-          //  playerInput.enabled = state;
+        // Turn physics ON/OFF
+        if (rb != null)
+        {
+            if (state)
+            {
+                rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+            }
+            else
+            {
+                // Stop horizontal motion immediately
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+
+                // Freeze left/right movement but allow falling
+                rb.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionX;
+            }
+        }
+
+
+
+        // Force detach swing if becoming inactive
+        SimpleSwing swing = GetComponent<SimpleSwing>();
+        if (swing != null && !state)
+            swing.ForceDetach();
     }
+
 }

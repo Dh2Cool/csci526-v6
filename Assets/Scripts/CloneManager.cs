@@ -18,9 +18,13 @@ public class CloneManager : MonoBehaviour
     private float swapCooldown = 0.2f;
     private float lastSwapTime = -1f;
 
+    private CameraFollow cam;
+
+
     void Awake()
     {
         Instance = this;
+        cam = Object.FindFirstObjectByType<CameraFollow>();
     }
 
     public void HandleCloneInput(PlayerController caller)
@@ -60,6 +64,10 @@ public class CloneManager : MonoBehaviour
         originalPlayer.SetActiveState(false);
         clonePlayer.SetActiveState(true);
 
+        if (cam != null)
+            cam.target = clonePlayer.transform;
+
+
         timer = cloneDuration;
         cloneExists = true;
         isDestroying = false;
@@ -73,7 +81,37 @@ public class CloneManager : MonoBehaviour
 
         clonePlayer.SetActiveState(!cloneIsActive);
         originalPlayer.SetActiveState(cloneIsActive);
+
+        if (cam != null)
+        {
+            if (clonePlayer.isActive)
+                cam.target = clonePlayer.transform;
+            else
+                cam.target = originalPlayer.transform;
+        }
+
     }
+
+    public void NotifyCloneDied(PlayerController deadPlayer)
+    {
+        if (!cloneExists) return;
+
+        PlayerController survivor = (deadPlayer == clonePlayer)
+            ? originalPlayer
+            : clonePlayer;
+
+        originalPlayer = survivor;
+        clonePlayer = null;
+        cloneExists = false;
+
+        originalPlayer.isOriginal = true;
+        originalPlayer.SetActiveState(true);
+
+        CameraFollow cam = Object.FindFirstObjectByType<CameraFollow>();
+        if (cam != null)
+            cam.target = originalPlayer.transform;
+    }
+
 
     void Update()
     {
@@ -89,26 +127,41 @@ public class CloneManager : MonoBehaviour
 
     void ForceDestroyClone()
     {
-        if (clonePlayer == null) return;
+        if (!cloneExists) return;
 
         isDestroying = true;
         cloneExists = false;
 
-        // ALWAYS restore original control first
-        if (originalPlayer != null)
-        {
-            originalPlayer.SetActiveState(true);
+        PlayerController survivor;
 
-            Rigidbody2D rb = originalPlayer.GetComponent<Rigidbody2D>();
-            if (rb != null)
-                rb.linearVelocity = Vector2.zero;
+        // Determine who is active
+        if (clonePlayer != null && clonePlayer.isActive)
+            survivor = clonePlayer;
+        else
+            survivor = originalPlayer;
+
+        // Destroy the other one
+        if (survivor == clonePlayer && originalPlayer != null)
+        {
+            Destroy(originalPlayer.gameObject);
+        }
+        else if (survivor == originalPlayer && clonePlayer != null)
+        {
+            Destroy(clonePlayer.gameObject);
         }
 
-        clonePlayer.SetActiveState(false);
-
-        Destroy(clonePlayer.gameObject);
+        // Reset references so survivor becomes new original
+        originalPlayer = survivor;
         clonePlayer = null;
+
+        originalPlayer.isOriginal = true;
+        originalPlayer.SetActiveState(true);
+
+        // Update camera
+        if (cam != null)
+            cam.target = originalPlayer.transform;
 
         isDestroying = false;
     }
+
 }

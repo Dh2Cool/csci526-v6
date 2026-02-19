@@ -18,15 +18,28 @@ public class SimpleSwing : MonoBehaviour
         line.positionCount = 0;
     }
 
+    //public void OnSwing(InputAction.CallbackContext context)
+    //{
+    //    if (!context.performed) return;
+
+    //    if (!joint.enabled)
+    //        TryAttach();
+    //    else
+    //        Detach();
+    //}
     public void OnSwing(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
+
+        PlayerController player = GetComponent<PlayerController>();
+        if (player != null && !player.isActive) return;
 
         if (!joint.enabled)
             TryAttach();
         else
             Detach();
     }
+
 
     void TryAttach()
     {
@@ -54,6 +67,15 @@ public class SimpleSwing : MonoBehaviour
         joint.enabled = false;
         line.positionCount = 0;
     }
+
+    //yo its me dhruv
+    public void ForceDetach()
+    {
+        joint.enabled = false;
+        line.positionCount = 0;
+        currentHook = null;
+    }
+
 
     void Update()
     {
