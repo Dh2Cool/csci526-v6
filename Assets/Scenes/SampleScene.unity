@@ -130,7 +130,7 @@ GameObject:
   - component: {fileID: 16718656}
   - component: {fileID: 16718658}
   - component: {fileID: 16718657}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (13)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -1418,7 +1418,7 @@ GameObject:
   - component: {fileID: 194767064}
   - component: {fileID: 194767067}
   - component: {fileID: 194767066}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1896,7 +1896,7 @@ GameObject:
   - component: {fileID: 271454177}
   - component: {fileID: 271454179}
   - component: {fileID: 271454178}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -2173,7 +2173,7 @@ GameObject:
   - component: {fileID: 291201933}
   - component: {fileID: 291201932}
   - component: {fileID: 291201931}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Button (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2446,7 +2446,7 @@ GameObject:
   - component: {fileID: 372491227}
   - component: {fileID: 372491229}
   - component: {fileID: 372491228}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -2825,7 +2825,7 @@ GameObject:
   - component: {fileID: 456822505}
   - component: {fileID: 456822504}
   - component: {fileID: 456822503}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Button (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3738,7 +3738,7 @@ GameObject:
   - component: {fileID: 576249355}
   - component: {fileID: 576249357}
   - component: {fileID: 576249356}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -4535,7 +4535,7 @@ GameObject:
   - component: {fileID: 640258237}
   - component: {fileID: 640258239}
   - component: {fileID: 640258238}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (12)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -4674,7 +4674,7 @@ GameObject:
   m_Component:
   - component: {fileID: 672943232}
   - component: {fileID: 672943231}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: base ground
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -4756,7 +4756,7 @@ GameObject:
   - component: {fileID: 691825804}
   - component: {fileID: 691825806}
   - component: {fileID: 691825805}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -5204,6 +5204,7 @@ GameObject:
   - component: {fileID: 788635910}
   - component: {fileID: 788635909}
   - component: {fileID: 788635911}
+  - component: {fileID: 788635912}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -5228,6 +5229,7 @@ Transform:
   - {fileID: 161642323}
   - {fileID: 1535094380}
   - {fileID: 1486207733}
+  - {fileID: 1417912527}
   m_Father: {fileID: 771877809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &788635904
@@ -5335,7 +5337,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -5349,14 +5351,14 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788635902}
-  m_BodyType: 1
+  m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 0
+  m_GravityScale: 4
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -5364,11 +5366,33 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
-  m_Constraints: 6
+  m_Constraints: 4
 --- !u!114 &788635911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 788635902}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b6e4efce680c464494cc0615bfa73ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  moveSpeed: 2.5
+  followDistance: 6
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  groundCheck: {fileID: 0}
+  groundCheckSize: {x: 0.6, y: 0.15}
+  groundCastDistance: 0.15
+  player: {fileID: 0}
+  health: 3
+--- !u!114 &788635912
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5377,15 +5401,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 788635902}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b6e4efce680c464494cc0615bfa73ce, type: 3}
+  m_Script: {fileID: 11500000, guid: af0310196723e4597b4c368cf8e9ed6f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  maxHealth: 5
-  contactDamage: 1
-  damageCooldown: 1
-  detectionRange: 4
-  chaseSpeed: 3
-  healthBarFill: {fileID: 1255786722}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI.EnemyPlatformFollower
+  moveSpeed: 2.5
+  followDistance: 6
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 512
+  groundCheck: {fileID: 1417912527}
+  groundCheckSize: {x: 0.6, y: 0.15}
+  groundCastDistance: 0.15
+  player: {fileID: 1677566939}
 --- !u!1 &790833803
 GameObject:
   m_ObjectHideFlags: 0
@@ -5397,7 +5424,7 @@ GameObject:
   - component: {fileID: 790833804}
   - component: {fileID: 790833806}
   - component: {fileID: 790833805}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -6134,7 +6161,7 @@ GameObject:
   - component: {fileID: 926974834}
   - component: {fileID: 926974836}
   - component: {fileID: 926974835}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (9)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -7113,7 +7140,7 @@ GameObject:
   - component: {fileID: 1116477285}
   - component: {fileID: 1116477287}
   - component: {fileID: 1116477286}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -7412,7 +7439,7 @@ GameObject:
   - component: {fileID: 1139263289}
   - component: {fileID: 1139263288}
   - component: {fileID: 1139263287}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (9)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -7736,7 +7763,7 @@ GameObject:
   - component: {fileID: 1219608520}
   - component: {fileID: 1219608522}
   - component: {fileID: 1219608521}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (9)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -8407,7 +8434,7 @@ GameObject:
   - component: {fileID: 1263291177}
   - component: {fileID: 1263291179}
   - component: {fileID: 1263291178}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -8545,7 +8572,7 @@ GameObject:
   - component: {fileID: 1275412126}
   - component: {fileID: 1275412128}
   - component: {fileID: 1275412127}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -9046,6 +9073,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1417912526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1417912527}
+  m_Layer: 0
+  m_Name: GroundCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1417912527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417912526}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 788635903}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1441805502
 GameObject:
   m_ObjectHideFlags: 0
@@ -9831,7 +9889,7 @@ GameObject:
   - component: {fileID: 1498217405}
   - component: {fileID: 1498217407}
   - component: {fileID: 1498217406}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -9974,7 +10032,7 @@ GameObject:
   - component: {fileID: 1524472529}
   - component: {fileID: 1524472531}
   - component: {fileID: 1524472530}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -10673,7 +10731,7 @@ GameObject:
   - component: {fileID: 1679333887}
   - component: {fileID: 1679333889}
   - component: {fileID: 1679333888}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (12)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -10809,7 +10867,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1679782884}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: platforms
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -12089,7 +12147,7 @@ GameObject:
   - component: {fileID: 1833575287}
   - component: {fileID: 1833575289}
   - component: {fileID: 1833575288}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -12502,7 +12560,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1924483996}
   - component: {fileID: 1924483995}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: L1 (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -12581,7 +12639,7 @@ GameObject:
   - component: {fileID: 1935263638}
   - component: {fileID: 1935263640}
   - component: {fileID: 1935263639}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -13329,7 +13387,7 @@ GameObject:
   - component: {fileID: 2054936481}
   - component: {fileID: 2054936483}
   - component: {fileID: 2054936482}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (13)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -13469,7 +13527,7 @@ GameObject:
   - component: {fileID: 2077876423}
   - component: {fileID: 2077876425}
   - component: {fileID: 2077876424}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -13607,7 +13665,7 @@ GameObject:
   - component: {fileID: 2078582424}
   - component: {fileID: 2078582426}
   - component: {fileID: 2078582425}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (10)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -13747,7 +13805,7 @@ GameObject:
   - component: {fileID: 2090455577}
   - component: {fileID: 2090455579}
   - component: {fileID: 2090455578}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
@@ -14023,7 +14081,7 @@ GameObject:
   - component: {fileID: 2141292729}
   - component: {fileID: 2141292731}
   - component: {fileID: 2141292730}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Ground (11)
   m_TagString: Ground
   m_Icon: {fileID: 0}
