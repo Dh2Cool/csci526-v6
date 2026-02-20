@@ -344,7 +344,7 @@ Transform:
   m_GameObject: {fileID: 59378787}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -1.5781999, y: 9.7, z: 0}
+  m_LocalPosition: {x: -1.55, y: 9.76, z: 0}
   m_LocalScale: {x: 1.2515163, y: 3.1877086, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5183,7 +5183,7 @@ Transform:
   m_GameObject: {fileID: 771877808}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.96, y: 0.48, z: 0}
+  m_LocalPosition: {x: -2.23, y: 0.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5211,7 +5211,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &788635903
 Transform:
   m_ObjectHideFlags: 0
@@ -5221,8 +5221,8 @@ Transform:
   m_GameObject: {fileID: 788635902}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -1.6306, y: -0.3592, z: 0}
+  m_LocalScale: {x: -0.7796611, y: 0.6814223, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1255786722}
@@ -5279,10 +5279,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.29004437, g: 0.08036668, b: 0.3962264, a: 1}
+  m_Color: {r: 0.87058824, g: 0.9607844, b: 0.9019608, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -5298,7 +5298,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788635902}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ff12f0964054a409a1ef10e0ec69b5, type: 3}
   m_Name: 
@@ -5405,13 +5405,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI.EnemyPlatformFollower
   moveSpeed: 2.5
-  followDistance: 6
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  groundCheck: {fileID: 1417912527}
-  groundCheckSize: {x: 0.6, y: 0.15}
-  groundCastDistance: 0.15
+  followDistance: 20
+  stopDistance: 0.3
   player: {fileID: 1677566939}
 --- !u!1 &790833803
 GameObject:
@@ -9098,7 +9093,7 @@ Transform:
   m_GameObject: {fileID: 1417912526}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14263,6 +14258,10 @@ PrefabInstance:
     - target: {fileID: 5827085611683654687, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8202278974779201605, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: line
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8489731696639712782, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: slot2
