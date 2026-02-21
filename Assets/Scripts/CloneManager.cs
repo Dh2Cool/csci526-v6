@@ -13,13 +13,11 @@ public class CloneManager : MonoBehaviour
 
     private float timer;
     private bool cloneExists = false;
-    private bool isDestroying = false;
 
     private float swapCooldown = 0.2f;
     private float lastSwapTime = -1f;
 
     private CameraFollow cam;
-
 
     void Awake()
     {
@@ -29,8 +27,6 @@ public class CloneManager : MonoBehaviour
 
     public void HandleCloneInput(PlayerController caller)
     {
-        if (isDestroying) return;
-
         if (Time.time - lastSwapTime < swapCooldown)
             return;
 
@@ -49,8 +45,7 @@ public class CloneManager : MonoBehaviour
 
     void SpawnClone(PlayerController caller)
     {
-        if (originalPlayer == null)
-            originalPlayer = caller;
+        originalPlayer = caller;
 
         GameObject cloneObj = Instantiate(
             clonePrefab,
@@ -67,10 +62,8 @@ public class CloneManager : MonoBehaviour
         if (cam != null)
             cam.target = clonePlayer.transform;
 
-
         timer = cloneDuration;
         cloneExists = true;
-        isDestroying = false;
     }
 
     void SwapControl()
@@ -89,29 +82,7 @@ public class CloneManager : MonoBehaviour
             else
                 cam.target = originalPlayer.transform;
         }
-
     }
-
-    public void NotifyCloneDied(PlayerController deadPlayer)
-    {
-        if (!cloneExists) return;
-
-        PlayerController survivor = (deadPlayer == clonePlayer)
-            ? originalPlayer
-            : clonePlayer;
-
-        originalPlayer = survivor;
-        clonePlayer = null;
-        cloneExists = false;
-
-        originalPlayer.isOriginal = true;
-        originalPlayer.SetActiveState(true);
-
-        CameraFollow cam = Object.FindFirstObjectByType<CameraFollow>();
-        if (cam != null)
-            cam.target = originalPlayer.transform;
-    }
-
 
     void Update()
     {
@@ -121,47 +92,52 @@ public class CloneManager : MonoBehaviour
 
         if (timer <= 0f)
         {
-            ForceDestroyClone();
+            ForceResolve();
         }
     }
 
-    void ForceDestroyClone()
+    void ForceResolve()
     {
         if (!cloneExists) return;
 
-        isDestroying = true;
-        cloneExists = false;
+        PlayerController survivor =
+            clonePlayer.isActive ? clonePlayer : originalPlayer;
 
-        PlayerController survivor;
+        PlayerController toDestroy =
+            clonePlayer.isActive ? originalPlayer : clonePlayer;
 
-        // Determine who is active
-        if (clonePlayer != null && clonePlayer.isActive)
-            survivor = clonePlayer;
-        else
-            survivor = originalPlayer;
+        if (toDestroy != null)
+            Destroy(toDestroy.gameObject);
 
-        // Destroy the other one
-        if (survivor == clonePlayer && originalPlayer != null)
-        {
-            Destroy(originalPlayer.gameObject);
-        }
-        else if (survivor == originalPlayer && clonePlayer != null)
-        {
-            Destroy(clonePlayer.gameObject);
-        }
-
-        // Reset references so survivor becomes new original
         originalPlayer = survivor;
         clonePlayer = null;
+        cloneExists = false;
 
         originalPlayer.isOriginal = true;
         originalPlayer.SetActiveState(true);
 
-        // Update camera
         if (cam != null)
             cam.target = originalPlayer.transform;
-
-        isDestroying = false;
     }
 
+    public void NotifyCloneDied(PlayerController deadPlayer)
+    {
+        if (!cloneExists) return;
+
+        PlayerController survivor =
+            (deadPlayer == clonePlayer) ? originalPlayer : clonePlayer;
+
+        originalPlayer = survivor;
+        clonePlayer = null;
+        cloneExists = false;
+
+        if (originalPlayer != null)
+        {
+            originalPlayer.isOriginal = true;
+            originalPlayer.SetActiveState(true);
+
+            if (cam != null)
+                cam.target = originalPlayer.transform;
+        }
+    }
 }

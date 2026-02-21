@@ -85,11 +85,15 @@ public class PlayerController : MonoBehaviour
     public void OnClone(InputAction.CallbackContext context)
     {
         if (!isActive) return;
+        if (!context.performed) return;
 
-        if (context.performed)
+        if (CloneManager.Instance == null)
         {
-            CloneManager.Instance.HandleCloneInput(this);
+            Debug.LogError("CloneManager Instance is NULL!");
+            return;
         }
+
+        CloneManager.Instance.HandleCloneInput(this);
     }
 
     // -------- HEALTH --------
@@ -130,7 +134,6 @@ public class PlayerController : MonoBehaviour
         isActive = state;
         moveInput = 0;
 
-        // Turn physics ON/OFF
         if (rb != null)
         {
             if (state)
@@ -139,20 +142,13 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                // Stop horizontal motion immediately
                 rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-
-                // Freeze left/right movement but allow falling
                 rb.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionX;
             }
         }
 
-
-
-        // Force detach swing if becoming inactive
         SimpleSwing swing = GetComponent<SimpleSwing>();
         if (swing != null && !state)
             swing.ForceDetach();
     }
-
 }
