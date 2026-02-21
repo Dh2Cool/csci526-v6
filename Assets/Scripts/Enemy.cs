@@ -3,6 +3,7 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     public int maxHealth = 3;
+    public Transform healthBarFill;
     private int currentHealth;
 
     void Awake()
@@ -13,6 +14,7 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+        UpdateHealthBar();
         Debug.Log($"Enemy took damage. HP: {currentHealth}");
 
         if (currentHealth <= 0)
@@ -25,5 +27,11 @@ public class Enemy : MonoBehaviour
     {
         Debug.Log("Enemy died");
         Destroy(gameObject);
+    }
+
+    void UpdateHealthBar()
+    {
+        if (healthBarFill != null)
+            healthBarFill.localScale = new Vector3(currentHealth / (float)maxHealth, 1f, 1f);
     }
 }

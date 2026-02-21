@@ -15,17 +15,20 @@ public class Projectile : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector2.right * direction * speed * Time.deltaTime);
-    }
+        Vector2 move = Vector2.right * direction * speed * Time.deltaTime;
 
-    void OnTriggerEnter2D(Collider2D other)
-    {
-        Enemy enemy = other.GetComponent<Enemy>();
-
-        if (enemy != null)
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, move.normalized, move.magnitude);
+        foreach (RaycastHit2D hit in hits)
         {
-            enemy.TakeDamage(damage);
-            Destroy(gameObject);
+            Enemy enemy = hit.collider.GetComponent<Enemy>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(damage);
+                Destroy(gameObject);
+                return;
+            }
         }
+
+        transform.Translate(move);
     }
 }
