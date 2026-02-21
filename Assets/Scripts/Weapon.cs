@@ -11,10 +11,24 @@ public class Weapon : MonoBehaviour
     public void Fire(float direction)
     {
         if (Time.time < lastFireTime + fireRate) return;
-
         lastFireTime = Time.time;
 
-        GameObject proj = Instantiate(projectilePrefab, firePoint.position, Quaternion.identity);
-        proj.GetComponent<Projectile>().Launch(direction);
+        if (projectilePrefab == null || firePoint == null)
+        {
+            Debug.LogError("Weapon missing projectilePrefab or firePoint");
+            return;
+        }
+
+        Vector3 spawnPos = firePoint.position;
+
+        spawnPos.y = transform.root.position.y;
+
+        GameObject proj = Instantiate(projectilePrefab, spawnPos, Quaternion.identity);
+
+        Projectile p = proj.GetComponent<Projectile>();
+        if (p != null)
+            p.Launch(direction);
+        
+        Debug.Log($"Spawn Y: {spawnPos.y} | Player Y: {transform.root.position.y}");
     }
 }

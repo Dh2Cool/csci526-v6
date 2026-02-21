@@ -3019,6 +3019,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!4 &309350307 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+  m_PrefabInstance: {fileID: 2456303241203029260}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &353336136
 GameObject:
   m_ObjectHideFlags: 0
@@ -4166,6 +4171,26 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &485083671 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7709571880875186640, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+  m_PrefabInstance: {fileID: 2456303241203029260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &485083675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 485083671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76472b8f869646749ba1472f9981e2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  projectilePrefab: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
+  firePoint: {fileID: 309350307}
+  fireRate: 0.5
 --- !u!1 &490963327
 GameObject:
   m_ObjectHideFlags: 0
@@ -6556,6 +6581,9 @@ MonoBehaviour:
   rightPoint: {fileID: 1486207733}
   moveSpeed: 2
   chaseRange: 4
+  stopChaseRange: 6
+  idleTimeAtPoint: 1
+  requireFacingPlayerToChase: 0
 --- !u!58 &788635909
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6626,21 +6654,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 788635902}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0b6e4efce680c464494cc0615bfa73ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  moveSpeed: 2.5
-  followDistance: 6
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  groundCheck: {fileID: 0}
-  groundCheckSize: {x: 0.6, y: 0.15}
-  groundCastDistance: 0.15
-  player: {fileID: 0}
-  health: 3
+  maxHealth: 3
 --- !u!114 &788635912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13861,6 +13880,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleRopeClimb
   climbSpeed: 0.3
   jumpForce: 10
+--- !u!114 &1677566959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700234865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76472b8f869646749ba1472f9981e2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  projectilePrefab: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
+  firePoint: {fileID: 0}
+  fireRate: 0.5
 --- !u!1 &1679333886
 GameObject:
   m_ObjectHideFlags: 0
@@ -17511,6 +17545,58 @@ PrefabInstance:
       propertyPath: m_Name
       value: strawberry-dash_0
       objectReference: {fileID: 0}
+    - target: {fileID: 1679969516327536675, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679969516327536675, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2386998324410042159, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: weapon
+      value: 
+      objectReference: {fileID: 485083675}
+    - target: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3523565646775934822, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3523565646775934822, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
+    - target: {fileID: 5106627715453420218, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 5475819680070921482, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_Size.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5475819680070921482, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_Size.y
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5475819680070921482, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_DrawMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5827085611683654687, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.1
@@ -17559,6 +17645,18 @@ PrefabInstance:
       propertyPath: slot2
       value: 
       objectReference: {fileID: 261858667}
+    - target: {fileID: 8598283933274386287, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_ActionEvents.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8598283933274386287, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_ActionEvents.Array.data[6].m_ActionId
+      value: ff352001-4188-4262-9aee-8f8113f284dc
+      objectReference: {fileID: 0}
+    - target: {fileID: 8598283933274386287, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_ActionEvents.Array.data[6].m_ActionName
+      value: 'Player/Climb[/Keyboard/s,/Keyboard/w]'
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17566,6 +17664,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 808552980051355070, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1677566950}
+    - targetCorrespondingSourceObject: {fileID: 808552980051355070, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1677566959}
+    - targetCorrespondingSourceObject: {fileID: 7709571880875186640, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 485083675}
   m_SourcePrefab: {fileID: 100100000, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

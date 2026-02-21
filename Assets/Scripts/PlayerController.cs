@@ -14,6 +14,9 @@ public class PlayerController : MonoBehaviour
     [Header("Health")]
     public int maxHealth = 3;
 
+    [Header("Combat")]
+    public Weapon weapon;
+
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -150,5 +153,22 @@ public class PlayerController : MonoBehaviour
         SimpleSwing swing = GetComponent<SimpleSwing>();
         if (swing != null && !state)
             swing.ForceDetach();
+    }
+
+    public void OnFire(InputAction.CallbackContext context)
+    {
+        if (!isActive) return;
+        if (!context.performed) return;
+
+        Debug.Log("OnFire input received");
+
+        if (weapon == null)
+        {
+            Debug.LogError("Weapon reference is NULL on PlayerController");
+            return;
+        }
+
+        float direction = sr.flipX ? -1f : 1f;
+        weapon.Fire(direction);
     }
 }
