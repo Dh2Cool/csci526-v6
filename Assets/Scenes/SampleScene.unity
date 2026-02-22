@@ -6660,6 +6660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 3
+  healthBarFill: {fileID: 0}
 --- !u!114 &788635912
 MonoBehaviour:
   m_ObjectHideFlags: 0
