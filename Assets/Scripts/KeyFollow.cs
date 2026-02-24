@@ -7,21 +7,71 @@ public class KeyFollow : MonoBehaviour
     public float floatSpeed = 2f;
     public float floatAmount = 0.2f;
 
+    void Start()
+    {
+        FindActivePlayer();
+    }
+
     void Update()
     {
-        // If player reference is lost, try to find one
-        if (player == null)
+        // Always follow the ACTIVE player, not just any player tag
+        if (player == null || !IsActivePlayer())
         {
-            GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
-            if (foundPlayer != null)
-                player = foundPlayer.transform;
-            else
-                return; // Still no player, wait until one exists
+            FindActivePlayer();
+
+            if (player == null)
+            {
+                Debug.LogWarning("KeyFollow: No active player found!");
+                return;
+            }
         }
 
-        // Floating effect
         float yOffset = hoverHeight + Mathf.Sin(Time.time * floatSpeed) * floatAmount;
+        transform.position = new Vector3(player.position.x, player.position.y + yOffset, transform.position.z);
+    }
 
-        transform.position = player.position + new Vector3(0, yOffset, 0);
+    private void FindActivePlayer()
+    {
+        // Find ALL players, pick the active one
+        GameObject[] allPlayers = GameObject.FindGameObjectsWithTag("Player");
+
+        if (allPlayers.Length == 0)
+        {
+            Debug.LogWarning("KeyFollow: No GameObjects with tag 'Player' found!");
+            player = null;
+            return;
+        }
+
+        foreach (GameObject p in allPlayers)
+        {
+            PlayerController pc = p.GetComponent<PlayerController>();
+
+            if (pc != null && pc.isActive && pc.isOriginal)
+            {
+                player = p.transform;
+                Debug.Log($"KeyFollow: Now following {p.name}");
+                return;
+            }
+        }
+
+        // Fallback — just follow first one found
+        player = allPlayers[0].transform;
+        Debug.LogWarning("KeyFollow: No isOriginal active player found, using fallback.");
+    }
+
+    private bool IsActivePlayer()
+    {
+        PlayerController pc = player.GetComponent<PlayerController>();
+
+        if (pc == null)
+            return false;
+
+        if (!pc.isActive)
+            return false;
+
+        if (!pc.isOriginal)
+            return false;
+
+        return true;
     }
 }
