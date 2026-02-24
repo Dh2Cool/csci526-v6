@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector]
     public Weapon weapon;
 
+    [Header("Key System")]
+    public bool hasKey = false;
+
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
@@ -29,7 +32,7 @@ public class PlayerController : MonoBehaviour
     private bool isDead = false;
 
     // ─────────────────────────────────────────
-    //  UNITY LIFECYCLE
+    // UNITY LIFECYCLE
     // ─────────────────────────────────────────
 
     void Awake()
@@ -55,7 +58,7 @@ public class PlayerController : MonoBehaviour
     }
 
     // ─────────────────────────────────────────
-    //  INITIALISATION HELPERS
+    // INITIALISATION HELPERS
     // ─────────────────────────────────────────
 
     private void CacheComponents()
@@ -78,46 +81,36 @@ public class PlayerController : MonoBehaviour
     }
 
     // ─────────────────────────────────────────
-    //  UPDATE HELPERS
+    // UPDATE HELPERS
     // ─────────────────────────────────────────
 
     private void RefreshVisuals()
     {
         if (sr == null) return;
-
-        if (isActive)
-            sr.color = Color.white;
-        else
-            sr.color = Color.gray;
+        sr.color = isActive ? Color.white : Color.gray;
     }
 
     private void CheckGrounded()
     {
         if (rb == null) return;
-
-        if (Mathf.Abs(rb.linearVelocity.y) < 0.05f)
-            isGrounded = true;
-        else
-            isGrounded = false;
+        isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
     }
 
     private void ApplyMovement()
     {
         if (isDead) return;
-
         if (!isActive) return;
 
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
 
     // ─────────────────────────────────────────
-    //  INPUT HANDLERS
+    // INPUT HANDLERS
     // ─────────────────────────────────────────
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (isDead) return;
-        if (!isActive) return;
+        if (isDead || !isActive) return;
 
         moveInput = context.ReadValue<float>();
         UpdateFacingDirection();
@@ -125,33 +118,32 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (isDead) return;
-        if (!isActive) return;
-        if (!context.performed) return;
-
+        if (isDead || !isActive || !context.performed) return;
         TryJump();
     }
 
     public void OnClone(InputAction.CallbackContext context)
     {
-        if (isDead) return;
-        if (!isActive) return;
-        if (!context.performed) return;
-
+        if (isDead || !isActive || !context.performed) return;
         TrySpawnClone();
     }
 
     public void OnFire(InputAction.CallbackContext context)
     {
-        if (isDead) return;
-        if (!isActive) return;
-        if (!context.performed) return;
-
+        if (isDead || !isActive || !context.performed) return;
         TryFire();
     }
 
+    // 🔑 NEW INPUT FOR KEY (Bind to E)
+    public void OnGetKey(InputAction.CallbackContext context)
+    {
+        if (isDead || !isActive || !context.performed) return;
+
+        GiveKey();
+    }
+
     // ─────────────────────────────────────────
-    //  ACTION HELPERS
+    // ACTION HELPERS
     // ─────────────────────────────────────────
 
     private void UpdateFacingDirection()
@@ -192,7 +184,23 @@ public class PlayerController : MonoBehaviour
     }
 
     // ─────────────────────────────────────────
-    //  HEALTH SYSTEM
+    // KEY SYSTEM
+    // ─────────────────────────────────────────
+
+    public void GiveKey()
+    {
+        hasKey = true;
+        Debug.Log($"{gameObject.name} received a key.");
+    }
+
+    public void UseKey()
+    {
+        hasKey = false;
+        Debug.Log($"{gameObject.name} used a key.");
+    }
+
+    // ─────────────────────────────────────────
+    // HEALTH SYSTEM
     // ─────────────────────────────────────────
 
     public void TakeDamage(int damage)
@@ -217,7 +225,6 @@ public class PlayerController : MonoBehaviour
     private void CheckDeath()
     {
         if (currentHealth > 0) return;
-
         Die();
     }
 
@@ -253,14 +260,14 @@ public class PlayerController : MonoBehaviour
     }
 
     // ─────────────────────────────────────────
-    //  ACTIVE STATE
+    // ACTIVE STATE
     // ─────────────────────────────────────────
 
     public void SetActiveState(bool state)
     {
         if (isDead) return;
 
-        isActive  = state;
+        isActive = state;
         moveInput = 0;
 
         ToggleInput(state);
@@ -271,7 +278,6 @@ public class PlayerController : MonoBehaviour
     private void ToggleInput(bool state)
     {
         if (playerInput == null) return;
-
         playerInput.enabled = state;
     }
 
@@ -286,8 +292,8 @@ public class PlayerController : MonoBehaviour
         else
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-            rb.constraints    = RigidbodyConstraints2D.FreezeRotation
-                              | RigidbodyConstraints2D.FreezePositionX;
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation
+                           | RigidbodyConstraints2D.FreezePositionX;
         }
     }
 
