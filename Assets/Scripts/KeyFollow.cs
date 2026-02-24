@@ -9,7 +9,15 @@ public class KeyFollow : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
+        // If player reference is lost, try to find one
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindGameObjectWithTag("Player");
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+            else
+                return; // Still no player, wait until one exists
+        }
 
         // Floating effect
         float yOffset = hoverHeight + Mathf.Sin(Time.time * floatSpeed) * floatAmount;

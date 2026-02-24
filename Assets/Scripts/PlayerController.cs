@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private PlayerInput playerInput;
 
+    private bool isDead = false;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -46,35 +48,25 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // Visual indicator for active player
-        sr.color = isActive ? Color.white : Color.gray;
+        if (sr != null)
+            sr.color = isActive ? Color.white : Color.gray;
 
-        // Simple grounded check
-        isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
+        if (rb != null)
+            isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
     }
 
-    //void FixedUpdate()
-    //{
-    //    if (!isActive)
-    //    {
-    //        rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-    //        return;
-    //    }
-
-    //    rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
-    //}
     void FixedUpdate()
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
 
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
-
 
     // -------- INPUT --------
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
 
         moveInput = context.ReadValue<float>();
 
@@ -84,7 +76,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
 
         if (context.performed && isGrounded)
         {
@@ -94,7 +86,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnClone(InputAction.CallbackContext context)
     {
-        if (!isActive) return;
+        if (!isActive || isDead) return;
         if (!context.performed) return;
 
         if (CloneManager.Instance == null)
@@ -106,10 +98,27 @@ public class PlayerController : MonoBehaviour
         CloneManager.Instance.HandleCloneInput(this);
     }
 
+    public void OnFire(InputAction.CallbackContext context)
+    {
+        if (!isActive || isDead) return;
+        if (!context.performed) return;
+
+        if (weapon == null)
+        {
+            Debug.LogError("Weapon reference is NULL on PlayerController");
+            return;
+        }
+
+        float direction = sr.flipX ? -1f : 1f;
+        weapon.Fire(direction);
+    }
+
     // -------- HEALTH --------
 
     public void TakeDamage(int damage)
     {
+        if (isDead) return;
+
         currentHealth -= damage;
         Debug.Log($"{gameObject.name} took damage. HP: {currentHealth}");
 
@@ -121,26 +130,32 @@ public class PlayerController : MonoBehaviour
 
     void Die()
     {
+        if (isDead) return;
+
+        isDead = true;
         Debug.Log($"{gameObject.name} died.");
 
-        if (CloneManager.Instance != null)
+        // If clone dies → notify clone manager
+        if (!isOriginal && CloneManager.Instance != null)
+        {
             CloneManager.Instance.NotifyCloneDied(this);
+        }
+
+        // If original dies → trigger game over
+        if (isOriginal && GameManager.Instance != null)
+        {
+            GameManager.Instance.SetGameOver();
+        }
 
         Destroy(gameObject);
     }
 
     // -------- ACTIVE STATE --------
 
-    //public void SetActiveState(bool state)
-    //{
-    //    isActive = state;
-    //    moveInput = 0;
-
-    //   // if (playerInput != null)
-    //      //  playerInput.enabled = state;
-    //}
     public void SetActiveState(bool state)
     {
+        if (isDead) return;
+
         isActive = state;
         moveInput = 0;
 
