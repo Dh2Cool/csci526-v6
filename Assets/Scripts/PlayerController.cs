@@ -103,6 +103,9 @@ public class PlayerController : MonoBehaviour
         if (!isActive || isDead) return;
         if (!context.performed) return;
 
+        Debug.Log("OnFire input received");
+        Debug.Log($"{gameObject.name} RECEIVED FIRE INPUT");
+
         if (weapon == null)
         {
             Debug.LogError("Weapon reference is NULL on PlayerController");
@@ -178,23 +181,5 @@ public class PlayerController : MonoBehaviour
         SimpleSwing swing = GetComponent<SimpleSwing>();
         if (swing != null && !state)
             swing.ForceDetach();
-    }
-
-    public void OnFire(InputAction.CallbackContext context)
-    {
-        if (!isActive) return;
-        if (!context.performed) return;
-
-        Debug.Log("OnFire input received");
-        Debug.Log($"{gameObject.name} RECEIVED FIRE INPUT");
-
-        if (weapon == null)
-        {
-            Debug.LogError("Weapon reference is NULL on PlayerController");
-            return;
-        }
-
-        float direction = sr.flipX ? -1f : 1f;
-        weapon.Fire(direction);
     }
 }
