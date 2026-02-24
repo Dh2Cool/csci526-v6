@@ -2,33 +2,99 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float speed = 10f;
-    public int damage = 1;
+    public float speed  = 10f;
+    public int damage   = 1;
 
     private float direction;
+    private bool hasHit = false;
+
 
     public void Launch(float dir)
     {
+        SetDirection(dir);
+        ScheduleAutoDestroy();
+    }
+
+    private void SetDirection(float dir)
+    {
         direction = dir;
+    }
+
+    private void ScheduleAutoDestroy()
+    {
         Destroy(gameObject, 3f);
     }
 
+
     void Update()
     {
-        Vector2 move = Vector2.right * direction * speed * Time.deltaTime;
+        if (hasHit) return;
 
-        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, move.normalized, move.magnitude);
+        Vector2 move = CalculateMovement();
+        bool hit     = CheckForEnemies(move);
+
+        if (!hit)
+            MoveForward(move);
+    }
+
+
+
+    private Vector2 CalculateMovement()
+    {
+        return Vector2.right * direction * speed * Time.deltaTime;
+    }
+
+    private void MoveForward(Vector2 move)
+    {
+        transform.Translate(move);
+    }
+
+    // ─────────────────────────────────────────
+    //  HIT DETECTION
+    // ─────────────────────────────────────────
+
+    private bool CheckForEnemies(Vector2 move)
+    {
+        RaycastHit2D[] hits = CastRay(move);
+
         foreach (RaycastHit2D hit in hits)
         {
-            Enemy enemy = hit.collider.GetComponent<Enemy>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(damage);
-                Destroy(gameObject);
-                return;
-            }
+            if (TryHitEnemy(hit))
+                return true;
         }
 
-        transform.Translate(move);
+        return false;
+    }
+
+    private RaycastHit2D[] CastRay(Vector2 move)
+    {
+        return Physics2D.RaycastAll(
+            transform.position,
+            move.normalized,
+            move.magnitude
+        );
+    }
+
+    private bool TryHitEnemy(RaycastHit2D hit)
+    {
+        Enemy enemy = hit.collider.GetComponent<Enemy>();
+
+        if (enemy == null)
+            return false;
+
+        ApplyDamage(enemy);
+        DestroyProjectile();
+        return true;
+    }
+
+    private void ApplyDamage(Enemy enemy)
+    {
+        enemy.TakeDamage(damage);
+    }
+
+    private void DestroyProjectile()
+    {
+        hasHit = true;
+        Destroy(gameObject);
     }
 }
