@@ -1,32 +1,32 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;   // IMPORTANT
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    private bool gameOver = false;
+    public GameObject gameOverUI;
+    private bool isGameOver = false;
 
     void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        Instance = this;
     }
 
     void Update()
     {
-        // Restart only after game over
-        if (gameOver && Input.GetKeyDown(KeyCode.R))
+        if (isGameOver && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 
-    public void SetGameOver()
+    public void GameOver()
     {
-        gameOver = true;
-        Debug.Log("Game Over! Press R to restart.");
+        isGameOver = true;
+
+        if (gameOverUI != null)
+            gameOverUI.SetActive(true);
     }
 }
