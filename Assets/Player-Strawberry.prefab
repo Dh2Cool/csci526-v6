@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 8598283933274386287}
   - component: {fileID: 4493060722888115907}
   - component: {fileID: 8202278974779201605}
+  - component: {fileID: 3374646369433885097}
   m_Layer: 7
   m_Name: Player-Strawberry
   m_TagString: Player
@@ -271,6 +272,7 @@ MonoBehaviour:
   isActive: 1
   isOriginal: 1
   maxHealth: 3
+  weapon: {fileID: 0}
 --- !u!114 &8598283933274386287
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -392,6 +394,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 89c3ec39-d001-4d9a-89a7-7dc0d226f4a4
     m_ActionName: 'Player/Swing[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ff352001-4188-4262-9aee-8f8113f284dc
+    m_ActionName: 'Player/Climb[/Keyboard/s,/Keyboard/w]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -521,6 +527,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleSwing
   line: {fileID: 4493060722888115907}
   swingDistance: 4
+--- !u!114 &3374646369433885097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 808552980051355070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76472b8f869646749ba1472f9981e2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  projectilePrefab: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
+  firePoint: {fileID: 2569822958872662305}
+  fireRate: 0.5
 --- !u!1 &2546222440289043499
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,6 +615,7 @@ GameObject:
   - component: {fileID: 1679969516327536675}
   - component: {fileID: 5475819680070921482}
   - component: {fileID: 3523565646775934822}
+  - component: {fileID: 4013076337741417674}
   m_Layer: 0
   m_Name: Gun
   m_TagString: Untagged
@@ -683,13 +705,28 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7709571880875186640}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 518f44fd51e93cd48b16a70232ecfb88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   projectilePrefab: {fileID: 5875331065194175084, guid: 01b87c70187107e4e9c42153bbc73f6c, type: 3}
   firePoint: {fileID: 2569822958872662305}
+--- !u!114 &4013076337741417674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7709571880875186640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76472b8f869646749ba1472f9981e2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  projectilePrefab: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
+  firePoint: {fileID: 2569822958872662305}
+  fireRate: 0.5
 --- !u!1 &8026472696513604735
 GameObject:
   m_ObjectHideFlags: 0

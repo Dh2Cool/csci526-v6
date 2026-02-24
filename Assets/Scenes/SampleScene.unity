@@ -17524,7 +17524,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   projectilePrefab: {fileID: 5743235698138703653, guid: 2fd7ea1e9da232c4499f29726758dd30, type: 3}
-  firePoint: {fileID: 0}
+  firePoint: {fileID: 309350307}
   fireRate: 0.5
 --- !u!1 &1679333886
 GameObject:
@@ -23180,6 +23180,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3374646369433885097, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: firePoint
+      value: 
+      objectReference: {fileID: 309350307}
     - target: {fileID: 3523565646775934822, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -23264,7 +23268,8 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[6].m_ActionName
       value: 'Player/Climb[/Keyboard/s,/Keyboard/w]'
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 3374646369433885097, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

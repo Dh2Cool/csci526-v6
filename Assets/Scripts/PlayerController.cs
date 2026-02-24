@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     public int maxHealth = 3;
 
     [Header("Combat")]
+    [HideInInspector]
     public Weapon weapon;
 
     private int currentHealth;
@@ -30,7 +31,13 @@ public class PlayerController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         playerInput = GetComponent<PlayerInput>();
+
+        weapon = GetComponentInChildren<Weapon>();
+
+        if (weapon == null)
+            Debug.LogError($"{gameObject.name} has NO Weapon child!");
     }
+
     void Start()
     {
         currentHealth = maxHealth;
@@ -137,6 +144,9 @@ public class PlayerController : MonoBehaviour
         isActive = state;
         moveInput = 0;
 
+        if (playerInput != null)
+            playerInput.enabled = state;
+
         if (rb != null)
         {
             if (state)
@@ -161,6 +171,7 @@ public class PlayerController : MonoBehaviour
         if (!context.performed) return;
 
         Debug.Log("OnFire input received");
+        Debug.Log($"{gameObject.name} RECEIVED FIRE INPUT");
 
         if (weapon == null)
         {
