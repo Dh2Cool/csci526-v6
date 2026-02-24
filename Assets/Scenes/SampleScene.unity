@@ -8616,6 +8616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   maxHealth: 3
   healthBarFill: {fileID: 1255786722}
+  contactDamage: 1
 --- !u!114 &788635912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23471,6 +23472,10 @@ PrefabInstance:
       propertyPath: weapon
       value: 
       objectReference: {fileID: 485083675}
+    - target: {fileID: 2386998324410042159, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: maxHealth
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 2569822958872662305, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: m_LocalScale.x
       value: 1

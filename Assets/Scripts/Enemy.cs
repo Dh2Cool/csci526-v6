@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    private int currentHealth;
+
     public int maxHealth = 3;
     public Transform healthBarFill;
-    private int currentHealth;
+    public int contactDamage = 1;
 
     void Awake()
     {
@@ -33,5 +35,15 @@ public class Enemy : MonoBehaviour
     {
         if (healthBarFill != null)
             healthBarFill.localScale = new Vector3(currentHealth / (float)maxHealth, 1f, 1f);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        PlayerController player = collision.gameObject.GetComponent<PlayerController>();
+
+        if (player != null)
+        {
+            player.TakeDamage(contactDamage);
+        }
     }
 }
