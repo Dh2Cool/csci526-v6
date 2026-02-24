@@ -147,7 +147,7 @@ public class PlayerController : MonoBehaviour
         // If original dies → trigger game over
         if (isOriginal && GameManager.Instance != null)
         {
-            GameManager.Instance.SetGameOver();
+            GameManager.Instance.GameOver();
         }
 
         Destroy(gameObject);
