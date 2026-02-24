@@ -22,74 +22,154 @@ public class PlayerController : MonoBehaviour
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
+    private PlayerInput playerInput;
 
     private float moveInput;
     private bool isGrounded;
-    private PlayerInput playerInput;
-
     private bool isDead = false;
+
+    // ─────────────────────────────────────────
+    //  UNITY LIFECYCLE
+    // ─────────────────────────────────────────
 
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-        sr = GetComponent<SpriteRenderer>();
-        playerInput = GetComponent<PlayerInput>();
-
-        weapon = GetComponentInChildren<Weapon>();
-
-        if (weapon == null)
-            Debug.LogError($"{gameObject.name} has NO Weapon child!");
+        CacheComponents();
+        ValidateWeapon();
     }
 
     void Start()
     {
-        currentHealth = maxHealth;
+        InitialiseHealth();
     }
 
     void Update()
     {
-        // Visual indicator for active player
-        if (sr != null)
-            sr.color = isActive ? Color.white : Color.gray;
-
-        if (rb != null)
-            isGrounded = Mathf.Abs(rb.linearVelocity.y) < 0.05f;
+        RefreshVisuals();
+        CheckGrounded();
     }
 
     void FixedUpdate()
     {
-        if (!isActive || isDead) return;
+        ApplyMovement();
+    }
+
+    // ─────────────────────────────────────────
+    //  INITIALISATION HELPERS
+    // ─────────────────────────────────────────
+
+    private void CacheComponents()
+    {
+        rb          = GetComponent<Rigidbody2D>();
+        sr          = GetComponent<SpriteRenderer>();
+        playerInput = GetComponent<PlayerInput>();
+        weapon      = GetComponentInChildren<Weapon>();
+    }
+
+    private void ValidateWeapon()
+    {
+        if (weapon == null)
+            Debug.LogError($"{gameObject.name} has NO Weapon child!");
+    }
+
+    private void InitialiseHealth()
+    {
+        currentHealth = maxHealth;
+    }
+
+    // ─────────────────────────────────────────
+    //  UPDATE HELPERS
+    // ─────────────────────────────────────────
+
+    private void RefreshVisuals()
+    {
+        if (sr == null) return;
+
+        if (isActive)
+            sr.color = Color.white;
+        else
+            sr.color = Color.gray;
+    }
+
+    private void CheckGrounded()
+    {
+        if (rb == null) return;
+
+        if (Mathf.Abs(rb.linearVelocity.y) < 0.05f)
+            isGrounded = true;
+        else
+            isGrounded = false;
+    }
+
+    private void ApplyMovement()
+    {
+        if (isDead) return;
+
+        if (!isActive) return;
 
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
     }
 
-    // -------- INPUT --------
+    // ─────────────────────────────────────────
+    //  INPUT HANDLERS
+    // ─────────────────────────────────────────
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        if (!isActive || isDead) return;
+        if (isDead) return;
+        if (!isActive) return;
 
         moveInput = context.ReadValue<float>();
-
-        if (moveInput > 0) sr.flipX = false;
-        if (moveInput < 0) sr.flipX = true;
+        UpdateFacingDirection();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (!isActive || isDead) return;
+        if (isDead) return;
+        if (!isActive) return;
+        if (!context.performed) return;
 
-        if (context.performed && isGrounded)
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-        }
+        TryJump();
     }
 
     public void OnClone(InputAction.CallbackContext context)
     {
-        if (!isActive || isDead) return;
+        if (isDead) return;
+        if (!isActive) return;
         if (!context.performed) return;
 
+        TrySpawnClone();
+    }
+
+    public void OnFire(InputAction.CallbackContext context)
+    {
+        if (isDead) return;
+        if (!isActive) return;
+        if (!context.performed) return;
+
+        TryFire();
+    }
+
+    // ─────────────────────────────────────────
+    //  ACTION HELPERS
+    // ─────────────────────────────────────────
+
+    private void UpdateFacingDirection()
+    {
+        if (moveInput > 0)
+            sr.flipX = false;
+        else if (moveInput < 0)
+            sr.flipX = true;
+    }
+
+    private void TryJump()
+    {
+        if (isGrounded)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+    }
+
+    private void TrySpawnClone()
+    {
         if (CloneManager.Instance == null)
         {
             Debug.LogError("CloneManager Instance is NULL!");
@@ -99,14 +179,8 @@ public class PlayerController : MonoBehaviour
         CloneManager.Instance.HandleCloneInput(this);
     }
 
-    public void OnFire(InputAction.CallbackContext context)
+    private void TryFire()
     {
-        if (!isActive || isDead) return;
-        if (!context.performed) return;
-
-        Debug.Log("OnFire input received");
-        Debug.Log($"{gameObject.name} RECEIVED FIRE INPUT");
-
         if (weapon == null)
         {
             Debug.LogError("Weapon reference is NULL on PlayerController");
@@ -117,7 +191,9 @@ public class PlayerController : MonoBehaviour
         weapon.Fire(direction);
     }
 
-    // -------- HEALTH --------
+    // ─────────────────────────────────────────
+    //  HEALTH SYSTEM
+    // ─────────────────────────────────────────
 
     public void TakeDamage(int damage)
     {
@@ -127,70 +203,100 @@ public class PlayerController : MonoBehaviour
         Debug.Log($"{gameObject.name} took damage. HP: {currentHealth}");
 
         UpdateHealthBar();
-
-        if (currentHealth <= 0)
-        {
-            Die();
-        }
+        CheckDeath();
     }
 
-    void UpdateHealthBar()
+    private void UpdateHealthBar()
     {
-        if (healthBarFill != null)
-        {
-            healthBarFill.localScale = new Vector3(currentHealth / (float)maxHealth, 1f, 1f);
-        }
+        if (healthBarFill == null) return;
+
+        float fillAmount = currentHealth / (float)maxHealth;
+        healthBarFill.localScale = new Vector3(fillAmount, 1f, 1f);
     }
 
-    void Die()
+    private void CheckDeath()
+    {
+        if (currentHealth > 0) return;
+
+        Die();
+    }
+
+    private void Die()
     {
         if (isDead) return;
 
         isDead = true;
         Debug.Log($"{gameObject.name} died.");
 
-        // If clone dies → notify clone manager
-        if (!isOriginal && CloneManager.Instance != null)
-        {
-            CloneManager.Instance.NotifyCloneDied(this);
-        }
-
-        // If original dies → trigger game over
-        if (isOriginal && GameManager.Instance != null)
-        {
-            GameManager.Instance.GameOver();
-        }
-
+        NotifyOnDeath();
         Destroy(gameObject);
     }
 
-    // -------- ACTIVE STATE --------
+    private void NotifyOnDeath()
+    {
+        if (!isOriginal)
+            NotifyCloneDeath();
+        else
+            NotifyOriginalDeath();
+    }
+
+    private void NotifyCloneDeath()
+    {
+        if (CloneManager.Instance != null)
+            CloneManager.Instance.NotifyCloneDied(this);
+    }
+
+    private void NotifyOriginalDeath()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.GameOver();
+    }
+
+    // ─────────────────────────────────────────
+    //  ACTIVE STATE
+    // ─────────────────────────────────────────
 
     public void SetActiveState(bool state)
     {
         if (isDead) return;
 
-        isActive = state;
+        isActive  = state;
         moveInput = 0;
 
-        if (playerInput != null)
-            playerInput.enabled = state;
+        ToggleInput(state);
+        TogglePhysics(state);
+        ToggleSwing(state);
+    }
 
-        if (rb != null)
+    private void ToggleInput(bool state)
+    {
+        if (playerInput == null) return;
+
+        playerInput.enabled = state;
+    }
+
+    private void TogglePhysics(bool state)
+    {
+        if (rb == null) return;
+
+        if (state)
         {
-            if (state)
-            {
-                rb.constraints = RigidbodyConstraints2D.FreezeRotation;
-            }
-            else
-            {
-                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
-                rb.constraints = RigidbodyConstraints2D.FreezeRotation | RigidbodyConstraints2D.FreezePositionX;
-            }
+            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            rb.constraints    = RigidbodyConstraints2D.FreezeRotation
+                              | RigidbodyConstraints2D.FreezePositionX;
+        }
+    }
+
+    private void ToggleSwing(bool state)
+    {
+        if (state) return;
 
         SimpleSwing swing = GetComponent<SimpleSwing>();
-        if (swing != null && !state)
+        if (swing != null)
             swing.ForceDetach();
     }
 }
