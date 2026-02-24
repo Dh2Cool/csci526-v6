@@ -12,7 +12,8 @@ public class PlayerController : MonoBehaviour
     public bool isOriginal = true;
 
     [Header("Health")]
-    public int maxHealth = 3;
+    public int maxHealth = 5;
+    public Transform healthBarFill;
 
     [Header("Combat")]
     [HideInInspector]
@@ -125,9 +126,19 @@ public class PlayerController : MonoBehaviour
         currentHealth -= damage;
         Debug.Log($"{gameObject.name} took damage. HP: {currentHealth}");
 
+        UpdateHealthBar();
+
         if (currentHealth <= 0)
         {
             Die();
+        }
+    }
+
+    void UpdateHealthBar()
+    {
+        if (healthBarFill != null)
+        {
+            healthBarFill.localScale = new Vector3(currentHealth / (float)maxHealth, 1f, 1f);
         }
     }
 
