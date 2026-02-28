@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem;   // IMPORTANT
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,21 +12,34 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        Time.timeScale = 1f; // make sure time is normal when scene loads
     }
 
     void Update()
     {
-        if (isGameOver && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+        if (!isGameOver) return;
+
+        if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            RestartScene();
         }
     }
 
     public void GameOver()
     {
+        if (isGameOver) return;  // prevent double calls
+
         isGameOver = true;
 
         if (gameOverUI != null)
             gameOverUI.SetActive(true);
+
+        Time.timeScale = 0f; // FREEZE GAME
+    }
+
+    private void RestartScene()
+    {
+        Time.timeScale = 1f; // unfreeze before reload
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

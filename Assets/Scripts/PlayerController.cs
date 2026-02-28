@@ -228,16 +228,17 @@ public class PlayerController : MonoBehaviour
         Die();
     }
 
-    private void Die()
-    {
-        if (isDead) return;
+   private void Die()
+{
+    if (isDead) return;
 
-        isDead = true;
-        Debug.Log($"{gameObject.name} died.");
+    isDead = true;
 
-        NotifyOnDeath();
-        Destroy(gameObject);
-    }
+    if (GameManager.Instance != null)
+        GameManager.Instance.GameOver();
+
+    gameObject.SetActive(false); // do NOT Destroy
+}
 
     private void NotifyOnDeath()
     {
