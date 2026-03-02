@@ -22078,8 +22078,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cbbe83bf315c8148aac2efc7afcb3ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnalyticsManager
+  googleFormURL: https://docs.google.com/forms/u/1/d/e/1FAIpQLSe2f5ouIaHKHshu5Lb-58gnvyY7tHrl4naTKH1EMplsSvEXGQ/formResponse
   bulletsFired: 0
   bulletsHit: 0
+  enemyDeathPositions: []
+  clonesSpawned: 0
 --- !u!4 &1206325351
 Transform:
   m_ObjectHideFlags: 0
