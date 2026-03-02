@@ -27,6 +27,12 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
+        if (AnalyticsManager.Instance != null)
+        {
+            Vector2 deathPosition = transform.position;
+            AnalyticsManager.Instance.RegisterEnemyDeath(deathPosition);
+        }
+
         Debug.Log("Enemy died");
         Destroy(gameObject);
     }

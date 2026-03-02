@@ -90,6 +90,9 @@ public class Projectile : MonoBehaviour
     private void ApplyDamage(Enemy enemy)
     {
         enemy.TakeDamage(damage);
+
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.RegisterBulletHit();
     }
 
     private void DestroyProjectile()

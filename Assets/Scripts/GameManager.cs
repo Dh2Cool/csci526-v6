@@ -27,6 +27,13 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
+        if (AnalyticsManager.Instance != null)
+        {
+            Debug.Log($"Bullets Fired: {AnalyticsManager.Instance.bulletsFired}");
+            Debug.Log($"Bullets Hit: {AnalyticsManager.Instance.bulletsHit}");
+            Debug.Log($"Accuracy: {AnalyticsManager.Instance.GetAccuracy() * 100f}%");
+        }
+        
         if (isGameOver) return;  // prevent double calls
 
         isGameOver = true;

@@ -228,17 +228,23 @@ public class PlayerController : MonoBehaviour
         Die();
     }
 
-   private void Die()
-{
-    if (isDead) return;
+    private void Die()
+    {
+        if (isDead) return;
 
-    isDead = true;
+        isDead = true;
 
-    if (GameManager.Instance != null)
-        GameManager.Instance.GameOver();
+        if (AnalyticsManager.Instance != null)
+        {
+            Vector2 deathPosition = transform.position;
+            AnalyticsManager.Instance.RegisterPlayerDeath(deathPosition, isOriginal);
+        }
 
-    gameObject.SetActive(false); // do NOT Destroy
-}
+        if (GameManager.Instance != null)
+            GameManager.Instance.GameOver();
+
+        gameObject.SetActive(false);
+    }
 
     private void NotifyOnDeath()
     {
