@@ -1,0 +1,34 @@
+using UnityEngine;
+
+public class LevelCompleteTrigger : MonoBehaviour
+{
+    [Header("UI Panel to Show")]
+    public GameObject levelCompletePanel;
+
+    [Header("Only Trigger Once")]
+    public bool triggerOnce = true;
+
+    private bool hasTriggered;
+
+    private void Start()
+    {
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(false);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (triggerOnce && hasTriggered) return;
+
+        // Requires player tag = "Player"
+        if (!other.CompareTag("Player")) return;
+
+        hasTriggered = true;
+
+        if (levelCompletePanel != null)
+            levelCompletePanel.SetActive(true);
+
+        // Optional: pause game
+        Time.timeScale = 0f;
+    }
+}
