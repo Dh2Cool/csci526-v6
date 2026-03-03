@@ -30,5 +30,8 @@ public class Weapon : MonoBehaviour
             p.Launch(direction);
         
         Debug.Log($"Spawn Y: {spawnPos.y} | Player Y: {transform.root.position.y}");
+
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.RegisterBulletFired();
     }
 }

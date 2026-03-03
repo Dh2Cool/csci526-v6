@@ -97,6 +97,12 @@ public class CloneManager : MonoBehaviour
         GameObject cloneObj = InstantiateClone();
         SetupCloneController(cloneObj);
         ApplyCloneSize(cloneObj);
+
+        if (AnalyticsManager.Instance != null)
+        {
+            AnalyticsManager.Instance.RegisterCloneSpawned();
+        }
+
         TransferControlToClone();
         StartTimer();
     }
