@@ -11,25 +11,32 @@ public class CloneManager : MonoBehaviour
     [Header("Clone Size")]
     public Vector3 cloneScale = new Vector3(1.4f, 1.4f, 1f);
 
+    [Header("Clone Timer UI")]
+    public CloneTimerUI timerUI;
+
     private PlayerController originalPlayer;
     private PlayerController clonePlayer;
 
     private float timer;
     private bool cloneExists = false;
 
-    private float swapCooldown  = 0.2f;
-    private float lastSwapTime  = -1f;
+    private float swapCooldown = 0.2f;
+    private float lastSwapTime = -1f;
 
     private CameraFollow cam;
-
-    // ─────────────────────────────────────────
-    //  UNITY LIFECYCLE
-    // ─────────────────────────────────────────
 
     void Awake()
     {
         RegisterInstance();
         FindCamera();
+    }
+
+    void Start()
+    {
+        if (timerUI != null)
+        {
+            timerUI.HideTimer();
+        }
     }
 
     void Update()
@@ -38,10 +45,6 @@ public class CloneManager : MonoBehaviour
 
         TickTimer();
     }
-
-    // ─────────────────────────────────────────
-    //  AWAKE HELPERS
-    // ─────────────────────────────────────────
 
     private void RegisterInstance()
     {
@@ -52,10 +55,6 @@ public class CloneManager : MonoBehaviour
     {
         cam = Object.FindFirstObjectByType<CameraFollow>();
     }
-
-    // ─────────────────────────────────────────
-    //  CLONE INPUT ENTRY POINT
-    // ─────────────────────────────────────────
 
     public void HandleCloneInput(PlayerController caller)
     {
@@ -86,10 +85,6 @@ public class CloneManager : MonoBehaviour
         SpawnClone(caller);
     }
 
-    // ─────────────────────────────────────────
-    //  SPAWN CLONE
-    // ─────────────────────────────────────────
-
     void SpawnClone(PlayerController caller)
     {
         originalPlayer = caller;
@@ -115,7 +110,7 @@ public class CloneManager : MonoBehaviour
 
     private void SetupCloneController(GameObject cloneObj)
     {
-        clonePlayer            = cloneObj.GetComponent<PlayerController>();
+        clonePlayer = cloneObj.GetComponent<PlayerController>();
         clonePlayer.isOriginal = false;
     }
 
@@ -133,13 +128,15 @@ public class CloneManager : MonoBehaviour
 
     private void StartTimer()
     {
-        timer       = cloneDuration;
+        timer = cloneDuration;
         cloneExists = true;
-    }
 
-    // ─────────────────────────────────────────
-    //  SWAP CONTROL
-    // ─────────────────────────────────────────
+        if (timerUI != null)
+        {
+            timerUI.ShowTimer(cloneDuration);
+            timerUI.UpdateTimer(timer);
+        }
+    }
 
     void SwapControl()
     {
@@ -154,7 +151,7 @@ public class CloneManager : MonoBehaviour
     private bool PlayersValid()
     {
         if (originalPlayer == null) return false;
-        if (clonePlayer    == null) return false;
+        if (clonePlayer == null) return false;
         return true;
     }
 
@@ -172,27 +169,24 @@ public class CloneManager : MonoBehaviour
             PointCameraAt(originalPlayer);
     }
 
-    // ─────────────────────────────────────────
-    //  TIMER
-    // ─────────────────────────────────────────
-
     private void TickTimer()
     {
         timer -= Time.deltaTime;
+
+        if (timerUI != null)
+        {
+            timerUI.UpdateTimer(timer);
+        }
 
         if (timer <= 0f)
             ForceResolve();
     }
 
-    // ─────────────────────────────────────────
-    //  FORCE RESOLVE (timer expired)
-    // ─────────────────────────────────────────
-
     void ForceResolve()
     {
         if (!cloneExists) return;
 
-        PlayerController survivor  = PickSurvivor();
+        PlayerController survivor = PickSurvivor();
         PlayerController toDestroy = PickLoser();
 
         DestroyLoser(toDestroy);
@@ -224,7 +218,7 @@ public class CloneManager : MonoBehaviour
 
     private void RestoreOriginal(PlayerController survivor)
     {
-        originalPlayer            = survivor;
+        originalPlayer = survivor;
         originalPlayer.isOriginal = true;
         originalPlayer.SetActiveState(true);
         PointCameraAt(originalPlayer);
@@ -234,11 +228,13 @@ public class CloneManager : MonoBehaviour
     {
         clonePlayer = null;
         cloneExists = false;
-    }
+        timer = 0f;
 
-    // ─────────────────────────────────────────
-    //  NOTIFY CLONE DIED
-    // ─────────────────────────────────────────
+        if (timerUI != null)
+        {
+            timerUI.HideTimer();
+        }
+    }
 
     public void NotifyCloneDied(PlayerController deadPlayer)
     {
@@ -262,19 +258,15 @@ public class CloneManager : MonoBehaviour
     {
         if (survivor == null) return;
 
-        originalPlayer            = survivor;
+        originalPlayer = survivor;
         originalPlayer.isOriginal = true;
         originalPlayer.SetActiveState(true);
         PointCameraAt(originalPlayer);
     }
 
-    // ─────────────────────────────────────────
-    //  CAMERA HELPER
-    // ─────────────────────────────────────────
-
     private void PointCameraAt(PlayerController target)
     {
-        if (cam == null)  return;
+        if (cam == null) return;
         if (target == null) return;
 
         cam.target = target.transform;

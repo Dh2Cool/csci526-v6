@@ -107,7 +107,7 @@
                 {
                     "name": "",
                     "id": "4ec8f0b6-b4a2-40ad-bd36-d147a3d4d494",
-                    "path": "<Keyboard>/w",
+                    "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -118,7 +118,7 @@
                 {
                     "name": "",
                     "id": "dec26d09-da26-44c3-8735-69609ad4ec80",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
