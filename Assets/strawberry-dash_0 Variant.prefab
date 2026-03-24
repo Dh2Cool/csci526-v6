@@ -267,6 +267,10 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7709571880875186640, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8202278974779201605, guid: 6a9f80bc823ed52418557bd54ff4d8b0, type: 3}
       propertyPath: line
       value: 
@@ -342,7 +346,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6566003257087330086}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95b7985497f13d748ac5954f42af21c6, type: 3}
   m_Name: 
@@ -356,7 +360,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6566003257087330086}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76472b8f869646749ba1472f9981e2f9, type: 3}
   m_Name: 
