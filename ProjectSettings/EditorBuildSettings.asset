@@ -14,6 +14,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: 008324a1662d30748bb500adcabb8484
+  - enabled: 1
+    path: Assets/Scenes/Tutorial 1 - movement.unity
+    guid: 29ef354ab59d4a048989c38131730377
+  - enabled: 1
+    path: Assets/Scenes/Tutorial - enemy.unity
+    guid: 5c46298f4e04c2648bf25d4febb24b77
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
