@@ -1079,7 +1079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c54dbe3188520f418f91ce324565b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
-  totalCollectibles: 27
+  totalCollectibles: 16
   scoreText: {fileID: 901812888}
   keyPrefab: {fileID: 4932950763262471830, guid: 1f1da8ce2efd542399f1e48768355ef8, type: 3}
   spawnHeight: 2
@@ -2084,7 +2084,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: collect collectibles to unlock a new charector!
+  m_text: 'Collect collectibles to unlock a Key!
+
+    Unlock a new character with
+    the Key.'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2150,7 +2153,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -234.41571, y: 0, z: 157.27408, w: -110.646866}
+  m_margin: {x: -234.41571, y: 0, z: 7.5773163, w: -110.646866}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5868,9 +5871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '0/30
-
-'
+  m_text: 0/16
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
