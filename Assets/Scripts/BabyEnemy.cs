@@ -34,18 +34,31 @@ public class BabyEnemy : MonoBehaviour
 
     private void PatrolBetweenPoints()
     {
+        //if (pointA == null || pointB == null) return;
+
+        //Vector2 direction = (targetPoint.position - transform.position).normalized;
+        //rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
+
+        //if (Vector2.Distance(transform.position, targetPoint.position) < 0.1f)
+        //{
+        //    if (targetPoint == pointA)
+        //        targetPoint = pointB;
+        //    else
+        //        targetPoint = pointA;
+
+        //    Flip();
+        //}
         if (pointA == null || pointB == null) return;
 
         Vector2 direction = (targetPoint.position - transform.position).normalized;
         rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
 
-        if (Vector2.Distance(transform.position, targetPoint.position) < 0.1f)
-        {
-            if (targetPoint == pointA)
-                targetPoint = pointB;
-            else
-                targetPoint = pointA;
+        // Check if we've reached (or passed) the target on the X axis
+        float distanceX = Mathf.Abs(transform.position.x - targetPoint.position.x);
 
+        if (distanceX < 0.2f)
+        {
+            targetPoint = (targetPoint == pointA) ? pointB : pointA;
             Flip();
         }
     }
