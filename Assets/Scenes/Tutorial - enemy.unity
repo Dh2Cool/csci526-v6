@@ -5720,6 +5720,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1184453103722958043, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
+      propertyPath: m_Color.b
+      value: 0.015686275
+      objectReference: {fileID: 0}
+    - target: {fileID: 1184453103722958043, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
+      propertyPath: m_Color.g
+      value: 0.92156863
+      objectReference: {fileID: 0}
+    - target: {fileID: 1184453103722958043, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2908656024214060854, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
       propertyPath: m_Name
       value: Flag (1)
