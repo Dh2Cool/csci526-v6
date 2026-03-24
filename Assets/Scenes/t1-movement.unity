@@ -621,6 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c54dbe3188520f418f91ce324565b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
+  hasKey: 0
   totalCollectibles: 27
   scoreText: {fileID: 901812888}
   keyPrefab: {fileID: 4932950763262471830, guid: 1f1da8ce2efd542399f1e48768355ef8, type: 3}
@@ -3019,6 +3020,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c54dbe3188520f418f91ce324565b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
+  hasKey: 0
   totalCollectibles: 40
   scoreText: {fileID: 901812888}
   keyPrefab: {fileID: 0}
@@ -4415,8 +4417,8 @@ Transform:
   m_GameObject: {fileID: 1564247557}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -12.35, y: 1.7809, z: 0}
-  m_LocalScale: {x: 24.028917, y: 0.71529996, z: 1}
+  m_LocalPosition: {x: -12.35, y: 4.3655, z: 0}
+  m_LocalScale: {x: 18.860449, y: 0.71529996, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -6124,8 +6126,8 @@ Transform:
   m_GameObject: {fileID: 1945113530}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 12.409999, y: 1.9956, z: 0}
-  m_LocalScale: {x: 24.575619, y: 0.71529996, z: 1}
+  m_LocalPosition: {x: 12.409999, y: 4.6217, z: 0}
+  m_LocalScale: {x: 19.325348, y: 0.71529996, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
