@@ -15,7 +15,6 @@ public class CollectibleManager : MonoBehaviour
 
     [Header("Key Settings")]
     public GameObject keyPrefab;
-    public Transform player;
     public float spawnHeight = 1.5f;
 
     private bool keySpawned = false;
@@ -51,9 +50,27 @@ public class CollectibleManager : MonoBehaviour
             scoreText.text = collectedCount + " / " + totalCollectibles;
     }
 
+    // 🔥 NEW: Always get active player (clone-aware)
+    Transform GetCurrentPlayer()
+    {
+        if (CloneManager.Instance != null)
+        {
+            PlayerController active = CloneManager.Instance.GetActivePlayer();
+
+            if (active != null)
+                return active.transform;
+        }
+
+        // fallback safety
+        PlayerController p = FindFirstObjectByType<PlayerController>();
+        return p != null ? p.transform : null;
+    }
+
     void SpawnKey()
     {
-        if (keyPrefab == null || player == null)
+        Transform currentPlayer = GetCurrentPlayer();
+
+        if (keyPrefab == null || currentPlayer == null)
         {
             Debug.LogWarning("Key Prefab or Player not assigned!");
             return;
@@ -61,14 +78,14 @@ public class CollectibleManager : MonoBehaviour
 
         GameObject key = Instantiate(keyPrefab);
 
-        // Spawn above player
-        key.transform.position = player.position + Vector3.up * spawnHeight;
+        // Spawn above active player
+        key.transform.position = currentPlayer.position + Vector3.up * spawnHeight;
 
         KeyFollow followScript = key.GetComponent<KeyFollow>();
 
         if (followScript != null)
         {
-            followScript.player = player;
+            followScript.player = currentPlayer;
             followScript.enabled = false;
         }
 
@@ -77,13 +94,14 @@ public class CollectibleManager : MonoBehaviour
 
     IEnumerator KeySequence(GameObject key, KeyFollow followScript)
     {
-        PlayerController controller = player.GetComponent<PlayerController>();
+        Transform currentPlayer = GetCurrentPlayer();
+        PlayerController controller = currentPlayer != null ? currentPlayer.GetComponent<PlayerController>() : null;
 
         // Freeze player
         if (controller != null)
             controller.SetActiveState(false);
 
-        // --- Enhanced Pop Animation ---
+        // --- Pop Animation ---
         float duration = 0.8f;
         float timer = 0f;
 
@@ -104,10 +122,9 @@ public class CollectibleManager : MonoBehaviour
         // Overshoot bounce
         key.transform.localScale = originalScale * 1.15f;
         yield return new WaitForSeconds(0.1f);
-
         key.transform.localScale = originalScale;
 
-        // Wait 3 seconds (world still running)
+        // Wait before follow
         yield return new WaitForSeconds(3f);
 
         // Enable follow

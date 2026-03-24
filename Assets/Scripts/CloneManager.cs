@@ -14,11 +14,11 @@ public class CloneManager : MonoBehaviour
     [Header("Clone Timer UI")]
     public CloneTimerUI timerUI;
 
-    private PlayerController originalPlayer;
-    private PlayerController clonePlayer;
+    public PlayerController originalPlayer;
+    public PlayerController clonePlayer;
 
     private float timer;
-    private bool cloneExists = false;
+    public bool cloneExists = false;
 
     private float swapCooldown = 0.2f;
     private float lastSwapTime = -1f;
@@ -271,4 +271,15 @@ public class CloneManager : MonoBehaviour
 
         cam.target = target.transform;
     }
+
+    public PlayerController GetActivePlayer()
+{
+    if (!cloneExists)
+        return originalPlayer;
+
+    if (clonePlayer != null && clonePlayer.isActive)
+        return clonePlayer;
+
+    return originalPlayer;
+}
 }
