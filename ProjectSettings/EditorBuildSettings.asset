@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tutorial - enemy.unity
     guid: 5c46298f4e04c2648bf25d4febb24b77
+  - enabled: 1
+    path: Assets/Scenes/Tutorial - full puzzle.unity
+    guid: 9403816517b69ca4197b011f5f8b0780
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
