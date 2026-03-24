@@ -29,9 +29,15 @@ public class GateController : MonoBehaviour
     {
         PlayerController player = collision.GetComponent<PlayerController>();
 
-        if (player != null)
+        if (player == null) return;
+
+        if (CollectibleManager.Instance != null && CollectibleManager.Instance.hasKey)
         {
             isOpening = true;
+        }
+        else
+        {
+            Debug.Log("Need key to open gate!");
         }
     }
 }

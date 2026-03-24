@@ -6,6 +6,8 @@ public class CollectibleManager : MonoBehaviour
 {
     public static CollectibleManager Instance;
 
+    public bool hasKey = false;
+
     [Header("Collectibles")]
     public int totalCollectibles = 30;
     private int collectedCount = 0;
@@ -130,6 +132,8 @@ public class CollectibleManager : MonoBehaviour
         // Enable follow
         if (followScript != null)
             followScript.enabled = true;
+            
+        hasKey = true;
 
         // Unfreeze player
         if (controller != null)

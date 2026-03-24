@@ -20,15 +20,20 @@ public class LevelCompleteTrigger : MonoBehaviour
     {
         if (triggerOnce && hasTriggered) return;
 
-        // Requires player tag = "Player"
         if (!other.CompareTag("Player")) return;
+
+        if (CollectibleManager.Instance == null ||
+            !CollectibleManager.Instance.hasKey)
+        {
+            Debug.Log("Cannot finish level without key!");
+            return;
+        }
 
         hasTriggered = true;
 
         if (levelCompletePanel != null)
             levelCompletePanel.SetActive(true);
 
-        // Optional: pause game
         Time.timeScale = 0f;
     }
 }
