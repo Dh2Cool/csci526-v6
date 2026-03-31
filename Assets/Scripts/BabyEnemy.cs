@@ -11,6 +11,11 @@ public class BabyEnemy : MonoBehaviour
     public int damageAmount = 1;
     public float damageCooldown = 1f;
 
+    [Header("death")]
+    public GameObject normalEnemyVisual;
+    public GameObject deadEnemyVisual;
+    public float deadFallSpeed = -8f;
+
     private Rigidbody2D rb;
     private Transform targetPoint;
     private bool isDead = false;
@@ -24,6 +29,9 @@ public class BabyEnemy : MonoBehaviour
     void Start()
     {
         targetPoint = pointB;
+
+        if (deadEnemyVisual != null)
+            deadEnemyVisual.SetActive(false);
     }
 
     void Update()
@@ -34,26 +42,11 @@ public class BabyEnemy : MonoBehaviour
 
     private void PatrolBetweenPoints()
     {
-        //if (pointA == null || pointB == null) return;
-
-        //Vector2 direction = (targetPoint.position - transform.position).normalized;
-        //rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
-
-        //if (Vector2.Distance(transform.position, targetPoint.position) < 0.1f)
-        //{
-        //    if (targetPoint == pointA)
-        //        targetPoint = pointB;
-        //    else
-        //        targetPoint = pointA;
-
-        //    Flip();
-        //}
         if (pointA == null || pointB == null) return;
 
         Vector2 direction = (targetPoint.position - transform.position).normalized;
         rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
 
-        // Check if we've reached (or passed) the target on the X axis
         float distanceX = Mathf.Abs(transform.position.x - targetPoint.position.x);
 
         if (distanceX < 0.2f)
@@ -81,11 +74,30 @@ public class BabyEnemy : MonoBehaviour
 
         isDead = true;
 
-        Collider2D bodyCollider = GetComponent<Collider2D>();
-        if (bodyCollider != null)
-            bodyCollider.enabled = false;
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+        foreach (Collider2D col in colliders)
+        {
+            col.enabled = false;
+        }
 
-        rb.linearVelocity = new Vector2(0f, -8f);
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+
+        if (normalEnemyVisual != null)
+            normalEnemyVisual.SetActive(false);
+
+        if (deadEnemyVisual != null)
+        {
+            deadEnemyVisual.transform.position = transform.position;
+            deadEnemyVisual.transform.localScale = transform.localScale;
+            deadEnemyVisual.SetActive(true);
+
+            Rigidbody2D deadRb = deadEnemyVisual.GetComponent<Rigidbody2D>();
+            if (deadRb != null)
+            {
+                deadRb.linearVelocity = new Vector2(0f, deadFallSpeed);
+            }
+        }
 
         Destroy(gameObject, 1f);
     }

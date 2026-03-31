@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TitleScene 1.unity
+    guid: cef5e517f900caa4aa825a6896f6ec9e
+  - enabled: 1
     path: Assets/Scenes/TitleScene.unity
     guid: 56c19bab79301584daea499dfa7037eb
   - enabled: 1
@@ -29,6 +32,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Tutorial - full puzzle.unity
     guid: 9403816517b69ca4197b011f5f8b0780
+  - enabled: 0
+    path: Assets/Scenes/T1 New.unity
+    guid: ddcfc80bf2e34e04f818c9d06f280baa
+  - enabled: 0
+    path: Assets/Scenes/T2-New.unity
+    guid: 3e70fcd62995eee42bb2d8fedd62a11a
+  - enabled: 0
+    path: Assets/Scenes/T3 New.unity
+    guid: 568fe0ca605ad3f45915c079f514156f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

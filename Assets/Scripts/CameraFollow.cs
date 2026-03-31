@@ -4,7 +4,7 @@ public class CameraFollow : MonoBehaviour
 {
     public Transform target;
     public float smoothSpeed = 5f;
-    public float yOffset = 2f;
+    public float yOffset = 1f;
 
     void LateUpdate()
     {
