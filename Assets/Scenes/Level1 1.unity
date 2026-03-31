@@ -1540,6 +1540,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c54dbe3188520f418f91ce324565b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
+  hasKey: 0
   totalCollectibles: 27
   scoreText: {fileID: 901812888}
   keyPrefab: {fileID: 4932950763262471830, guid: 1f1da8ce2efd542399f1e48768355ef8, type: 3}
@@ -10804,6 +10805,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c54dbe3188520f418f91ce324565b8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
+  hasKey: 0
   totalCollectibles: 40
   scoreText: {fileID: 901812888}
   keyPrefab: {fileID: 0}
@@ -22269,6 +22271,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 379547479}
+    - target: {fileID: 7142355544616530869, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24523,6 +24529,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2447061365579259784, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3261468255190257108, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
       propertyPath: m_Name
       value: BabyEnemy (2)
@@ -24535,6 +24545,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 2110981334}
+    - target: {fileID: 7142355544616530869, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2410533220266423429, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
     - {fileID: 1594424239498340741, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
@@ -27080,6 +27094,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2119830107750041340, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2447061365579259784, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3261468255190257108, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
