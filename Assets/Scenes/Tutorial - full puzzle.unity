@@ -4343,6 +4343,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 1849654119}
+    - target: {fileID: 7142355544616530869, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6914,7 +6918,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -43541.03, y: -24841}
+  m_AnchoredPosition: {x: -43195, y: -24740}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1586706708

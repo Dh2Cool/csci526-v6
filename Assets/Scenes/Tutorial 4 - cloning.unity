@@ -8998,6 +8998,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 196358864}
+    - target: {fileID: 7142355544616530869, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 9170122002450208689, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.87
