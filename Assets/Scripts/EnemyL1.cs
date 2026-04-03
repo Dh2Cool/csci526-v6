@@ -24,6 +24,7 @@ public class EnemyL1 : MonoBehaviour
     void Start()
     {
         targetPoint = pointB;
+        Flip();
     }
 
     void Update()
@@ -36,11 +37,17 @@ public class EnemyL1 : MonoBehaviour
     {
         if (pointA == null || pointB == null) return;
 
-        Vector2 direction = (targetPoint.position - transform.position).normalized;
-        rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
+        float direction = Mathf.Sign(targetPoint.position.x - transform.position.x);
+        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocity.y);
 
-        if (Vector2.Distance(transform.position, targetPoint.position) < 0.1f)
+        if (Mathf.Abs(transform.position.x - targetPoint.position.x) < 0.1f)
         {
+            transform.position = new Vector3(
+                targetPoint.position.x,
+                transform.position.y,
+                transform.position.z
+            );
+
             if (targetPoint == pointA)
                 targetPoint = pointB;
             else
@@ -67,6 +74,7 @@ public class EnemyL1 : MonoBehaviour
         if (isDead) return;
 
         isDead = true;
+        moveSpeed = 0f;
 
         Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
         foreach (Collider2D c in colliders)
@@ -76,9 +84,6 @@ public class EnemyL1 : MonoBehaviour
 
         rb.gravityScale = 3f;
         rb.linearVelocity = new Vector2(0f, -8f);
-
-        // remove this so it falls instead of disappearing
-        // Destroy(gameObject, 1f);
     }
 
     private void OnCollisionStay2D(Collision2D collision)
