@@ -1560,6 +1560,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &140400369 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3261468255190257108, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+  m_PrefabInstance: {fileID: 5983690268388202294}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &140400378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 140400369}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b99fa9de475054f4b90555ea5e254351, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyL1
+  pointA: {fileID: 0}
+  pointB: {fileID: 0}
+  moveSpeed: 2
+  damageAmount: 1
+  damageCooldown: 1
 --- !u!1 &153584603
 GameObject:
   m_ObjectHideFlags: 0
@@ -21902,6 +21924,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1769362911 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5588007493779301164, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+  m_PrefabInstance: {fileID: 5983690268388202294}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1769362915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769362911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb11d2053f6c3b94e939f71be3f96479, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyL1StompZone
+  enemy: {fileID: 0}
+  bounceForce: 10
 --- !u!1 &1774840772
 GameObject:
   m_ObjectHideFlags: 0
@@ -22271,6 +22312,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 379547479}
+    - target: {fileID: 4408278647322087987, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24537,6 +24582,10 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 2110981334}
+    - target: {fileID: 4408278647322087987, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2410533220266423429, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
     - {fileID: 1594424239498340741, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
@@ -27084,6 +27133,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2677216577142685194, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3261468255190257108, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
       propertyPath: m_Name
       value: BabyEnemy (1)
@@ -27096,10 +27149,20 @@ PrefabInstance:
       propertyPath: pointB
       value: 
       objectReference: {fileID: 196358864}
+    - target: {fileID: 4408278647322087987, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3261468255190257108, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 140400378}
+    - targetCorrespondingSourceObject: {fileID: 5588007493779301164, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1769362915}
   m_SourcePrefab: {fileID: 100100000, guid: 8f08f727c7dbc1c45af676bc65cfccbb, type: 3}
 --- !u!1001 &7295519217463898657
 PrefabInstance:

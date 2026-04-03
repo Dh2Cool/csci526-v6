@@ -286,7 +286,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -13.27, y: -1.24, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -355,7 +355,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -365,8 +365,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &38346359
-CircleCollider2D:
+--- !u!60 &38346359
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -400,7 +400,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &51800100
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,7 +613,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: 4.52, y: -4.44, z: -0.15}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -665,7 +682,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -675,8 +692,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &70717455
-CircleCollider2D:
+--- !u!60 &70717455
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -709,8 +726,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &88049637
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,7 +1183,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: 0.18, y: -3.5, z: -0.26}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -1218,7 +1252,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1228,8 +1262,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &193387077
-CircleCollider2D:
+--- !u!60 &193387077
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1262,8 +1296,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &215900220
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,7 +1344,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -12.27, y: -3.65, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -1362,7 +1413,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1372,8 +1423,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &215900225
-CircleCollider2D:
+--- !u!60 &215900225
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1406,8 +1457,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.00000011920929, y: -0.000000007450581}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &288121269
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603,7 +1671,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -6.38, y: 3.7, z: -0.37}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -1672,7 +1740,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1682,8 +1750,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &342716936
-CircleCollider2D:
+--- !u!60 &342716936
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1717,7 +1785,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &372491226
 GameObject:
   m_ObjectHideFlags: 0
@@ -2128,7 +2213,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.93, y: -4.5, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -2197,7 +2282,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2207,8 +2292,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &420765225
-CircleCollider2D:
+--- !u!60 &420765225
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2242,7 +2327,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &428028525
 GameObject:
   m_ObjectHideFlags: 0
@@ -2488,7 +2590,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -13.17, y: 3.57, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -2557,7 +2659,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2567,8 +2669,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &461893487
-CircleCollider2D:
+--- !u!60 &461893487
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2602,7 +2704,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &490963327
 GameObject:
   m_ObjectHideFlags: 0
@@ -2632,7 +2751,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -10.98, y: -4.49, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -2701,7 +2820,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2711,8 +2830,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &490963332
-CircleCollider2D:
+--- !u!60 &490963332
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2745,8 +2864,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.08879485, y: -0.038794987}
+      - {x: -0.05385475, y: -0.07746992}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.096264765, y: -0.010119654}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &509848052
 GameObject:
   m_ObjectHideFlags: 0
@@ -3442,7 +3578,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -5.06, y: 3.78, z: -0.26}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -3511,7 +3647,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3521,8 +3657,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &634518779
-CircleCollider2D:
+--- !u!60 &634518779
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -3555,8 +3691,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000011920929, y: 0}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &672943230
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,7 +3878,7 @@ GameObject:
   - component: {fileID: 688880090}
   - component: {fileID: 688880093}
   - component: {fileID: 688880092}
-  - component: {fileID: 688880091}
+  - component: {fileID: 688880094}
   m_Layer: 0
   m_Name: Collectible (31)
   m_TagString: Untagged
@@ -3743,47 +3896,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: 7.58, y: -3.76, z: -0.09}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
   m_LocalEulerAnglesHint: {x: 0, y: 178.326, z: 0}
---- !u!58 &688880091
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 688880089}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
 --- !u!114 &688880092
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3848,7 +3965,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3858,6 +3975,59 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!60 &688880094
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 688880089}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &747174711
 GameObject:
   m_ObjectHideFlags: 0
@@ -4077,7 +4247,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 3.21, y: -4.46, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -4146,7 +4316,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4156,8 +4326,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &764156079
-CircleCollider2D:
+--- !u!60 &764156079
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4191,7 +4361,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &767015735
 GameObject:
   m_ObjectHideFlags: 0
@@ -4253,7 +4440,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: 6.52, y: -3.8, z: -0.13}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -4322,7 +4509,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -4332,8 +4519,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &771223486
-CircleCollider2D:
+--- !u!60 &771223486
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4367,7 +4554,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &839816673
 GameObject:
   m_ObjectHideFlags: 0
@@ -5414,7 +5618,7 @@ GameObject:
   - component: {fileID: 1117277383}
   - component: {fileID: 1117277386}
   - component: {fileID: 1117277385}
-  - component: {fileID: 1117277384}
+  - component: {fileID: 1117277387}
   m_Layer: 0
   m_Name: Collectible (29)
   m_TagString: Untagged
@@ -5432,47 +5636,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: 9.22, y: -2.71, z: 0.05}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
   m_LocalEulerAnglesHint: {x: 0, y: 178.326, z: 0}
---- !u!58 &1117277384
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1117277382}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
 --- !u!114 &1117277385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5537,7 +5705,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5547,6 +5715,59 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!60 &1117277387
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117277382}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1139263286
 GameObject:
   m_ObjectHideFlags: 0
@@ -5959,7 +6180,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -0.94, y: -3.49, z: -0.25}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -6028,7 +6249,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6038,8 +6259,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1271973119
-CircleCollider2D:
+--- !u!60 &1271973119
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6072,8 +6293,25 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1300488774
 GameObject:
   m_ObjectHideFlags: 0
@@ -7465,7 +7703,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -8.02, y: 3.7, z: -0.43}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -7534,7 +7772,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7544,8 +7782,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1672841740
-CircleCollider2D:
+--- !u!60 &1672841740
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -7579,7 +7817,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!4 &1677566939 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 70466565455564423, guid: de99af632c0fa294ca6ac5f5093aba52, type: 3}
@@ -7919,7 +8174,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -10.84, y: 1.04, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -7988,7 +8243,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7998,8 +8253,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1687280275
-CircleCollider2D:
+--- !u!60 &1687280275
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8033,7 +8288,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1891206796
 GameObject:
   m_ObjectHideFlags: 0
@@ -8063,7 +8335,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -3.76, y: 0.55, z: -0.26}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -8132,7 +8404,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8142,8 +8414,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1891206801
-CircleCollider2D:
+--- !u!60 &1891206801
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8177,7 +8449,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &1924483994
 GameObject:
   m_ObjectHideFlags: 0
@@ -8310,7 +8599,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3015327932229435866, guid: ddea8c01b5012754e868b0f90dd02dec, type: 3}
       propertyPath: sceneToLoad
-      value: Tutorial 4 - cloning
+      value: T4 New
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8346,7 +8635,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -9.45, y: 3.7, z: 0}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
@@ -8415,7 +8704,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8425,8 +8714,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!58 &1967262598
-CircleCollider2D:
+--- !u!60 &1967262598
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8460,7 +8749,24 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.08
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &2007678435
 GameObject:
   m_ObjectHideFlags: 0
@@ -9020,7 +9326,7 @@ Transform:
   m_GameObject: {fileID: 2094581939}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.6538, y: -0.1438, z: 0}
+  m_LocalPosition: {x: 6.6538, y: -0.19, z: 0}
   m_LocalScale: {x: 1.0311, y: 0.9625, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9203,7 +9509,7 @@ GameObject:
   - component: {fileID: 2110882087}
   - component: {fileID: 2110882090}
   - component: {fileID: 2110882089}
-  - component: {fileID: 2110882088}
+  - component: {fileID: 2110882091}
   m_Layer: 0
   m_Name: Collectible (30)
   m_TagString: Untagged
@@ -9221,47 +9527,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.99989337, z: -0, w: 0.014605313}
   m_LocalPosition: {x: -3.52, y: -2.82, z: -0.36}
-  m_LocalScale: {x: 3.4, y: 3.4, z: 13.6}
+  m_LocalScale: {x: 3.6, y: 3.6, z: 14.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 754889057}
   m_LocalEulerAnglesHint: {x: 0, y: 178.326, z: 0}
---- !u!58 &2110882088
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2110882086}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.00000023841858, y: 0}
-  m_Radius: 0.08
 --- !u!114 &2110882089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9326,7 +9596,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7293598183456022363, guid: b27f78fb644d2f341ab9cb474b2783b5, type: 3}
+  m_Sprite: {fileID: 3776312371561069292, guid: ffa38607f7b70ae44971b570a1abafaf, type: 3}
   m_Color: {r: 0.9411765, g: 0.9019608, b: 0.5490196, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -9336,6 +9606,59 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!60 &2110882091
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2110882086}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.2, y: 0.14}
+    newSize: {x: 0.8828125, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.099999994, y: 0.07}
+      - {x: -0.099999994, y: -0.049999997}
+      - {x: -0.08, y: -0.07}
+      - {x: 0.07, y: -0.07}
+      - {x: 0.099999994, y: -0.04}
+      - {x: 0.099999994, y: 0.07}
+  m_UseDelaunayMesh: 1
 --- !u!1 &2143907169
 GameObject:
   m_ObjectHideFlags: 0
