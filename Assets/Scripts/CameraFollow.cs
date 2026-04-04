@@ -11,7 +11,7 @@ public class CameraFollow : MonoBehaviour
         if (target == null) return;
 
         Vector3 desiredPosition = new Vector3(
-            0,
+            target.position.x,
             target.position.y + yOffset,
             -10
         );

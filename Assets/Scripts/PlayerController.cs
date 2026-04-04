@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 6f;
     public float jumpForce = 12f;
+    [HideInInspector] public float speedMultiplier = 1f; 
 
     [Header("State")]
     public bool isActive = true;
@@ -101,7 +102,8 @@ public class PlayerController : MonoBehaviour
         if (isDead) return;
         if (!isActive) return;
 
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
+        // Multiply moveSpeed by our new speedMultiplier here:
+        rb.linearVelocity = new Vector2(moveInput * (moveSpeed * speedMultiplier), rb.linearVelocity.y);
     }
 
     // ─────────────────────────────────────────
