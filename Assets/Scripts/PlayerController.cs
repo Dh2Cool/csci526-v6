@@ -6,7 +6,10 @@ public class PlayerController : MonoBehaviour
     [Header("Movement")]
     public float moveSpeed = 6f;
     public float jumpForce = 12f;
-    [HideInInspector] public float speedMultiplier = 1f; 
+    [HideInInspector] public float speedMultiplier = 1f;
+    private bool isOnIce = false;
+    public float iceDeceleration = 1.5f;
+    public float iceSpeedMultiplier = 1.5f;
 
     [Header("State")]
     public bool isActive = true;
@@ -102,8 +105,39 @@ public class PlayerController : MonoBehaviour
         if (isDead) return;
         if (!isActive) return;
 
-        // Multiply moveSpeed by our new speedMultiplier here:
-        rb.linearVelocity = new Vector2(moveInput * (moveSpeed * speedMultiplier), rb.linearVelocity.y);
+        float baseSpeed = moveSpeed * speedMultiplier;
+
+        if (isOnIce)
+            baseSpeed *= iceSpeedMultiplier;
+
+        float targetX = moveInput * baseSpeed;
+
+        if (isOnIce)
+        {
+            if (Mathf.Abs(moveInput) > 0.01f)
+            {
+                rb.linearVelocity = new Vector2(targetX, rb.linearVelocity.y);
+            }
+            else
+            {
+                float newX = Mathf.MoveTowards(
+                    rb.linearVelocity.x,
+                    0f,
+                    iceDeceleration * Time.fixedDeltaTime
+                );
+
+                rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
+            }
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(targetX, rb.linearVelocity.y);
+        }
+    }
+
+    public void SetOnIce(bool state)
+    {
+        isOnIce = state;
     }
 
     // ─────────────────────────────────────────
