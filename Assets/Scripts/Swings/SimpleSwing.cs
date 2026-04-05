@@ -57,6 +57,12 @@ public class SimpleSwing : MonoBehaviour
                 joint.enabled = true;
 
                 line.positionCount = 2;
+
+                if (AnalyticsManager.Instance != null)
+                {
+                    AnalyticsManager.Instance.RegisterSwing();
+                }
+                
                 return;
             }
         }

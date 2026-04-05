@@ -9,10 +9,17 @@ public class SandSurface : MonoBehaviour
     {
         PlayerController player = other.GetComponent<PlayerController>();
 
-        if (player != null)
+        if (player != null && !player.IsOnSand)
         {
+            player.SetOnSand(true);
+
             // Apply the slow down
             player.speedMultiplier = slowMultiplier;
+
+            if (AnalyticsManager.Instance != null)
+            {
+                AnalyticsManager.Instance.RegisterSandTouch(player.transform.position);
+            }
         }
     }
 
@@ -23,6 +30,8 @@ public class SandSurface : MonoBehaviour
 
         if (player != null)
         {
+            player.SetOnSand(false);
+
             // Reset the speed back to normal
             player.speedMultiplier = 1f;
         }

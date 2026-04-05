@@ -5,9 +5,14 @@ public class IceSurface : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         PlayerController player = collision.collider.GetComponent<PlayerController>();
-        if (player != null)
+        if (player != null && !player.IsOnIce)
         {
             player.SetOnIce(true);
+
+            if (AnalyticsManager.Instance != null)
+            {
+                AnalyticsManager.Instance.RegisterIceTouch(player.transform.position);
+            }
         }
     }
 

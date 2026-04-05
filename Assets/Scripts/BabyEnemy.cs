@@ -74,6 +74,11 @@ public class BabyEnemy : MonoBehaviour
 
         isDead = true;
 
+        if (AnalyticsManager.Instance != null)
+        {
+            AnalyticsManager.Instance.RegisterEnemyDeath(transform.position);
+        }
+
         Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
         foreach (Collider2D col in colliders)
         {

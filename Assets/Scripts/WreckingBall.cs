@@ -77,6 +77,11 @@ public class WreckingBall : MonoBehaviour
             {
                 lastDamageTime = Time.time;
                 player.TakeDamage(damageAmount);
+
+                if (AnalyticsManager.Instance != null)
+                {
+                    AnalyticsManager.Instance.RegisterWreckingBallHit(player.transform.position);
+                }
             }
         }
     }

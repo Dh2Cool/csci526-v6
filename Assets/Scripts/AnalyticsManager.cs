@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
 
 public class AnalyticsManager : MonoBehaviour
 {
@@ -10,6 +11,19 @@ public class AnalyticsManager : MonoBehaviour
 
     [Header("Google Form")]
     [SerializeField] private string googleFormURL;
+
+    [Header("Player Stats")]
+    public int jumpsMade = 0;
+    public int swingsMade = 0;
+
+    [Header("Player Damage Stats")]
+    public int wreckingBallHits = 0;
+
+    [Header("Environment Interaction")]
+    public int iceTouches = 0;
+    public int sandTouches = 0;
+
+    private string sceneName;
 
     private long sessionID;
 
@@ -32,6 +46,8 @@ public class AnalyticsManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
 
         sessionID = DateTime.Now.Ticks;
+
+        sceneName = SceneManager.GetActiveScene().name;
     }
 
     public void RegisterBulletFired()
@@ -86,10 +102,73 @@ public class AnalyticsManager : MonoBehaviour
         SendMetrics(enemyPos: position);
     }
 
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        jumpsMade = 0;
+        swingsMade = 0;
+        wreckingBallHits = 0;
+        iceTouches = 0;
+
+        sceneName = scene.name;
+
+        Debug.Log($"Level '{scene.name}' loaded. Stats reset.");
+    }
+
+    public void RegisterJump()
+    {
+        jumpsMade++;
+        Debug.Log($"Jump #{jumpsMade} registered");
+
+        SendMetrics();
+    }
+
+    public void RegisterSwing()
+    {
+        swingsMade++;
+        Debug.Log($"Swing #{swingsMade} registered");
+
+        SendMetrics();
+    }
+
+    public void RegisterWreckingBallHit(Vector2 position)
+    {
+        wreckingBallHits++;
+        Debug.Log($"Wrecking Ball Hit #{wreckingBallHits} at {position}");
+
+        SendMetrics();
+    }
+
+    public void RegisterIceTouch(Vector2 position)
+    {
+        iceTouches++;
+        Debug.Log($"Ice touched #{iceTouches} at {position}");
+
+        SendMetrics();
+    }
+
+    public void RegisterSandTouch(Vector2 playerPosition)
+    {
+        sandTouches++;
+        Debug.Log($"Sand Touches: {sandTouches}");
+
+        SendMetrics();
+    }
+
     private void SendMetrics(Vector2? playerPos = null, Vector2? enemyPos = null)
     {
         string timestamp = DateTime.UtcNow.ToString("o");
         float accuracy = GetAccuracy();
+        string sceneName = SceneManager.GetActiveScene().name;
 
         StartCoroutine(Post(
             sessionID.ToString(),
@@ -101,7 +180,13 @@ public class AnalyticsManager : MonoBehaviour
             playerPos?.x.ToString() ?? "",
             playerPos?.y.ToString() ?? "",
             enemyPos?.x.ToString() ?? "",
-            enemyPos?.y.ToString() ?? ""
+            enemyPos?.y.ToString() ?? "",
+            sceneName,
+            jumpsMade.ToString(),
+            swingsMade.ToString(),
+            wreckingBallHits.ToString(),
+            iceTouches.ToString(),
+            sandTouches.ToString()
         ));
     }
 
@@ -115,7 +200,13 @@ public class AnalyticsManager : MonoBehaviour
         string playerX,
         string playerY,
         string enemyX,
-        string enemyY
+        string enemyY,
+        string sceneName,
+        string jumpsMade,
+        string swingsMade,
+        string wreckingBallHits,
+        string iceTouches,
+        string sandTouches
     )
     {
         WWWForm form = new WWWForm();
@@ -130,6 +221,12 @@ public class AnalyticsManager : MonoBehaviour
         form.AddField("entry.385683819", playerY);
         form.AddField("entry.624930079", enemyX);
         form.AddField("entry.1639269716", enemyY);
+        form.AddField("entry.2112003777", sceneName);
+        form.AddField("entry.1503292017", jumpsMade);
+        form.AddField("entry.1010472366", swingsMade);
+        form.AddField("entry.1700143905", wreckingBallHits);
+        form.AddField("entry.1776574458", iceTouches);
+        form.AddField("entry.1397556515", sandTouches);
 
         using (UnityWebRequest www = UnityWebRequest.Post(googleFormURL, form))
         {

@@ -35,6 +35,8 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private bool isDead = false;
 
+    private bool isOnSand = false;
+
     // ─────────────────────────────────────────
     // UNITY LIFECYCLE
     // ─────────────────────────────────────────
@@ -194,6 +196,9 @@ public class PlayerController : MonoBehaviour
     {
         if (isGrounded)
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+
+        if (AnalyticsManager.Instance != null)
+            AnalyticsManager.Instance.RegisterJump();
     }
 
     private void TrySpawnClone()
@@ -348,4 +353,12 @@ public class PlayerController : MonoBehaviour
         if (swing != null)
             swing.ForceDetach();
     }
+
+    public void SetOnSand(bool state)
+    {
+        isOnSand = state;
+    }
+
+    public bool IsOnIce => isOnIce;
+    public bool IsOnSand => isOnSand;
 }
