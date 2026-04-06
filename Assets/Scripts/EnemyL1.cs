@@ -74,6 +74,12 @@ public class EnemyL1 : MonoBehaviour
         if (isDead) return;
 
         isDead = true;
+
+        if (AnalyticsManager.Instance != null)
+        {
+            AnalyticsManager.Instance.RegisterEnemyDeath(transform.position);
+        }
+
         moveSpeed = 0f;
 
         Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
