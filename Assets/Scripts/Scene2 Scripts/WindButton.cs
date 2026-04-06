@@ -1,39 +1,44 @@
 using UnityEngine;
 
-public class Wind : MonoBehaviour
+public class WindButton : MonoBehaviour
 {
     public WindLift windZone;
     public Spin leftValve;
     public Spin rightValve;
+    public FanWindPressureZone pressureZone;
+
+    [Header("Button Behavior")]
+    public bool windOnWhenPressed = true;
 
     private int objectsOnButton = 0;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.GetComponent<PlayerController>() != null)
-        {
-            objectsOnButton++;
+        if (other.GetComponent<PlayerController>() == null) return;
 
-            windZone.SetWind(true);
-            leftValve.SetSpinning(true);
-            rightValve.SetSpinning(true);
-        }
+        objectsOnButton++;
+
+        SetState(windOnWhenPressed);
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.GetComponent<PlayerController>() != null)
+        if (other.GetComponent<PlayerController>() == null) return;
+
+        objectsOnButton--;
+
+        if (objectsOnButton <= 0)
         {
-            objectsOnButton--;
-
-            if (objectsOnButton <= 0)
-            {
-                objectsOnButton = 0;
-
-                windZone.SetWind(false);
-                leftValve.SetSpinning(false);
-                rightValve.SetSpinning(false);
-            }
+            objectsOnButton = 0;
+            SetState(!windOnWhenPressed);
         }
+    }
+
+    private void SetState(bool windActive)
+    {
+        windZone.SetWind(windActive);
+        leftValve.SetSpinning(windActive);
+        rightValve.SetSpinning(windActive);
+        pressureZone.SetActiveState(windActive);
     }
 }

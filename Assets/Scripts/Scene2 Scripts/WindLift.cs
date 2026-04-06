@@ -5,7 +5,13 @@ public class WindLift : MonoBehaviour
     public float liftForce = 6f;
     public ParticleSystem airParticles;
 
+    [SerializeField] private bool startActive = true;
     private bool windActive = false;
+
+    private void Start()
+    {
+        SetWind(startActive);
+    }
 
     public void SetWind(bool state)
     {
@@ -25,7 +31,6 @@ public class WindLift : MonoBehaviour
         if (!windActive) return;
 
         PlayerController player = other.GetComponent<PlayerController>();
-
         if (player != null)
         {
             Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
