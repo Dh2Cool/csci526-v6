@@ -6283,7 +6283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OldFlag
   sceneToLoad: Tutorial 3 collectibles
-  delayBeforeLoad: 9
+  delayBeforeLoad: 0
 --- !u!1001 &7295519217463898657
 PrefabInstance:
   m_ObjectHideFlags: 0
