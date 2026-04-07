@@ -1500,6 +1500,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelCompleteTrigger
   levelCompletePanel: {fileID: 0}
+  mainMenuSceneName: TitleScene
+  delayBeforeLoad: 2
   triggerOnce: 1
 --- !u!212 &36192311
 SpriteRenderer:
