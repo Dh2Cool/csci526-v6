@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class WindButton : MonoBehaviour
 {
-    public WindLift windZone;
-    public Spin leftValve;
-    public Spin rightValve;
-    public FanWindPressureZone pressureZone;
+    [Header("Wind Systems")]
+    public WindLift[] windZones;
+    public FanWindPressureZone[] pressureZones;
+
+    [Header("Valves")]
+    public Spin[] valves; // both left & right combined
 
     [Header("Button Behavior")]
     public bool windOnWhenPressed = true;
@@ -17,7 +19,6 @@ public class WindButton : MonoBehaviour
         if (other.GetComponent<PlayerController>() == null) return;
 
         objectsOnButton++;
-
         SetState(windOnWhenPressed);
     }
 
@@ -36,9 +37,25 @@ public class WindButton : MonoBehaviour
 
     private void SetState(bool windActive)
     {
-        windZone.SetWind(windActive);
-        leftValve.SetSpinning(windActive);
-        rightValve.SetSpinning(windActive);
-        pressureZone.SetActiveState(windActive);
+        // Wind zones
+        foreach (var windZone in windZones)
+        {
+            if (windZone != null)
+                windZone.SetWind(windActive);
+        }
+
+        // Valves (spin objects)
+        foreach (var valve in valves)
+        {
+            if (valve != null)
+                valve.SetSpinning(windActive);
+        }
+
+        // Pressure zones
+        foreach (var zone in pressureZones)
+        {
+            if (zone != null)
+                zone.SetActiveState(windActive);
+        }
     }
 }

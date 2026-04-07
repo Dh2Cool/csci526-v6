@@ -12701,11 +12701,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 70466565455564423, guid: de99af632c0fa294ca6ac5f5093aba52, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.04
+      value: 27.3
       objectReference: {fileID: 0}
     - target: {fileID: 70466565455564423, guid: de99af632c0fa294ca6ac5f5093aba52, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 14.45
+      value: 9.09
       objectReference: {fileID: 0}
     - target: {fileID: 70466565455564423, guid: de99af632c0fa294ca6ac5f5093aba52, type: 3}
       propertyPath: m_LocalPosition.z
@@ -18526,8 +18526,8 @@ Transform:
   m_GameObject: {fileID: 670506659}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 23.0095, y: 8.53, z: 0}
-  m_LocalScale: {x: 11.347017, y: 0.4461, z: 1}
+  m_LocalPosition: {x: 23.9886, y: 8.53, z: 0}
+  m_LocalScale: {x: 13.305512, y: 0.4461, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1058897033}
@@ -29894,10 +29894,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0d1e1bd9f656943adb5fdc944c9095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wind
-  windZone: {fileID: 1098804711}
-  leftValve: {fileID: 1931262296}
-  rightValve: {fileID: 1931262296}
-  pressureZone: {fileID: 0}
+  windZones: []
+  pressureZones: []
+  valves: []
   windOnWhenPressed: 1
 --- !u!61 &988749919
 BoxCollider2D:
@@ -30741,10 +30740,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0d1e1bd9f656943adb5fdc944c9095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindButton
-  windZone: {fileID: 1619792993}
-  leftValve: {fileID: 713250498}
-  rightValve: {fileID: 713250498}
-  pressureZone: {fileID: 1773369999}
+  windZones:
+  - {fileID: 1619792993}
+  - {fileID: 1325622093}
+  pressureZones:
+  - {fileID: 987751334}
+  - {fileID: 1773369999}
+  valves:
+  - {fileID: 1736493158}
+  - {fileID: 1736493158}
+  - {fileID: 713250498}
+  - {fileID: 713250498}
   windOnWhenPressed: 0
 --- !u!1 &1014481961
 GameObject:
@@ -62328,10 +62334,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0d1e1bd9f656943adb5fdc944c9095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wind
-  windZone: {fileID: 581923684}
-  leftValve: {fileID: 366624076}
-  rightValve: {fileID: 366624076}
-  pressureZone: {fileID: 0}
+  windZones: []
+  pressureZones: []
+  valves: []
   windOnWhenPressed: 1
 --- !u!61 &1444285030
 BoxCollider2D:
@@ -63968,8 +63973,8 @@ Transform:
   m_GameObject: {fileID: 1502641702}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.730759, y: 2.6767397, z: 0}
-  m_LocalScale: {x: 8.6678, y: 0.4461, z: 1}
+  m_LocalPosition: {x: 16.1651, y: 2.6767397, z: 0}
+  m_LocalScale: {x: 9.798947, y: 0.4461, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 610245752}
@@ -69975,10 +69980,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0d1e1bd9f656943adb5fdc944c9095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WindButton
-  windZone: {fileID: 1325622093}
-  leftValve: {fileID: 1736493158}
-  rightValve: {fileID: 1736493158}
-  pressureZone: {fileID: 987751334}
+  windZones:
+  - {fileID: 1428653319}
+  - {fileID: 1325622093}
+  pressureZones:
+  - {fileID: 987751334}
+  - {fileID: 1917261829}
+  valves:
+  - {fileID: 1736493158}
+  - {fileID: 1736493158}
+  - {fileID: 578443169}
+  - {fileID: 578443169}
   windOnWhenPressed: 0
 --- !u!1 &1746052110
 GameObject:
@@ -74387,10 +74399,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f0d1e1bd9f656943adb5fdc944c9095, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wind
-  windZone: {fileID: 1428653319}
-  leftValve: {fileID: 578443169}
-  rightValve: {fileID: 578443169}
-  pressureZone: {fileID: 1917261829}
+  windZones:
+  - {fileID: 1428653319}
+  pressureZones:
+  - {fileID: 1917261829}
+  valves:
+  - {fileID: 578443169}
+  - {fileID: 578443169}
   windOnWhenPressed: 0
 --- !u!1 &1924182418
 GameObject:
