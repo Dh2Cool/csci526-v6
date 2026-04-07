@@ -1,9 +1,15 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class LevelCompleteTrigger : MonoBehaviour
 {
     [Header("UI Panel to Show")]
     public GameObject levelCompletePanel;
+
+    [Header("Scene Settings")]
+    public string mainMenuSceneName; // set this in Inspector
+    public float delayBeforeLoad = 2f; // time before switching scene
 
     [Header("Only Trigger Once")]
     public bool triggerOnce = true;
@@ -35,5 +41,15 @@ public class LevelCompleteTrigger : MonoBehaviour
             levelCompletePanel.SetActive(true);
 
         Time.timeScale = 0f;
+
+        StartCoroutine(LoadMainMenuAfterDelay());
+    }
+
+    private IEnumerator LoadMainMenuAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(delayBeforeLoad);
+
+        Time.timeScale = 1f; // reset before switching scenes
+        SceneManager.LoadScene(mainMenuSceneName);
     }
 }
