@@ -6371,20 +6371,20 @@ MonoBehaviour:
 
     MOVEMENT
 
-    WASD- Move
+    A/D - Movement
 
-    E - Attach ropes to swingable objects
+    Space Bar - Jump
+
+    E - Attach
+    ropes to swingable objects
 
 
     CLONE
 
-    SHIFT
-    - Create clone (15s) and Switch controls
+    SHIFT - Create clone (15s) and Switch
+    controls
 
-
-    COMBAT
-
-    Space - Shoot'
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
