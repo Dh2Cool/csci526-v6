@@ -4656,6 +4656,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnalyticsManager
   googleFormURL: https://docs.google.com/forms/u/1/d/e/1FAIpQLSe2f5ouIaHKHshu5Lb-58gnvyY7tHrl4naTKH1EMplsSvEXGQ/formResponse
+  jumpsMade: 0
+  swingsMade: 0
+  wreckingBallHits: 0
+  iceTouches: 0
+  sandTouches: 0
   bulletsFired: 0
   bulletsHit: 0
   enemyDeathPositions: []
@@ -6875,7 +6880,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648328548}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b039ce7e7584c864ca770c6f35e65e4f, type: 3}
   m_Name: 
@@ -6930,6 +6935,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1648328553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1648328548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3b0d1ec40cf8694bac0e1b88b0baa71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OldFlag
+  sceneToLoad: Tutorial - full puzzle
+  delayBeforeLoad: 0
 --- !u!1 &1660800452
 GameObject:
   m_ObjectHideFlags: 0
@@ -7977,6 +7996,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8532420753327332348, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1648328552}
+    - targetCorrespondingSourceObject: {fileID: 8532420753327332348, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1648328553}
   m_SourcePrefab: {fileID: 100100000, guid: ea872e751e3ea4a48a2f489c0e39da7f, type: 3}
 --- !u!1 &1924483994
 GameObject:
