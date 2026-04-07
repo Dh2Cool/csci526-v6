@@ -23,12 +23,13 @@ public class WreckingBall : MonoBehaviour
         lr = GetComponent<LineRenderer>();
         rb = GetComponent<Rigidbody2D>();
 
-        // Ensure the Line Renderer has 2 points
         lr.positionCount = 2;
 
-        // Lower air resistance so it keeps swinging
         rb.linearDamping = 0.05f;
         rb.angularDamping = 0.05f;
+
+        // --> stop rotation completely
+        rb.freezeRotation = true;
     }
 
     void Update()
