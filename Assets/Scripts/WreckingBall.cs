@@ -1,89 +1,55 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(DistanceJoint2D))]
 public class WreckingBall : MonoBehaviour
 {
-    [Header("Setup")]
-    public Transform anchor;
-    [Tooltip("Drag the child AttachPoint object here")]
-    public Transform attachPoint;
-
-    [Header("Swing Dynamics")]
-    public float boostForce = 15f;
+    [Header("Swing Start")]
+    public float startImpulseX = 2f;
+    public float startImpulseY = 0f;
 
     [Header("Damage")]
     public int damageAmount = 1;
     public float damageCooldown = 1f;
 
-    private LineRenderer lr;
     private Rigidbody2D rb;
     private float lastDamageTime = -10f;
 
-    void Start()
+    private void Awake()
     {
-        lr = GetComponent<LineRenderer>();
         rb = GetComponent<Rigidbody2D>();
-
-        lr.positionCount = 2;
-
-        rb.linearDamping = 0.05f;
-        rb.angularDamping = 0.05f;
-
-        // --> stop rotation completely
-        rb.freezeRotation = true;
     }
 
-    void Update()
+    private void Start()
     {
-        // Draw the visual chain from the anchor to the new Attach Point
-        if (anchor != null && attachPoint != null)
-        {
-            lr.SetPosition(0, anchor.position);
-            lr.SetPosition(1, attachPoint.position);
-        }
-    }
-
-    void FixedUpdate()
-    {
-        // If the ball gets stopped, kickstart it toward the center
-        if (rb.linearVelocity.magnitude < 0.5f)
-        {
-            float pushDirection = transform.position.x < anchor.position.x ? 1f : -1f;
-            rb.AddForce(Vector2.right * boostForce * pushDirection, ForceMode2D.Impulse);
-        }
-        else
-        {
-            // Give a tiny continuous boost to fight gravity decay
-            rb.AddForce(rb.linearVelocity.normalized * (boostForce * 0.2f));
-        }
+        rb.WakeUp();
+        rb.AddForce(new Vector2(startImpulseX, startImpulseY), ForceMode2D.Impulse);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        AttemptDamage(collision.gameObject);
+        TryDamage(collision.gameObject);
     }
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-        AttemptDamage(collision.gameObject);
+        TryDamage(collision.gameObject);
     }
 
-    private void AttemptDamage(GameObject hitObject)
+    private void TryDamage(GameObject hitObject)
     {
-        if (hitObject.CompareTag("Player"))
+        if (!hitObject.CompareTag("Player")) return;
+        if (Time.time - lastDamageTime < damageCooldown) return;
+
+        PlayerController player = hitObject.GetComponent<PlayerController>();
+        if (player == null) return;
+
+        lastDamageTime = Time.time;
+        player.TakeDamage(damageAmount);
+
+        if (AnalyticsManager.Instance != null)
         {
-            if (Time.time - lastDamageTime < damageCooldown) return;
-
-            PlayerController player = hitObject.GetComponent<PlayerController>();
-            if (player != null)
-            {
-                lastDamageTime = Time.time;
-                player.TakeDamage(damageAmount);
-
-                if (AnalyticsManager.Instance != null)
-                {
-                    AnalyticsManager.Instance.RegisterWreckingBallHit(player.transform.position);
-                }
-            }
+            AnalyticsManager.Instance.RegisterWreckingBallHit(player.transform.position);
         }
     }
 }
