@@ -169,7 +169,7 @@ Grid:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6860983770309029982}
   m_Enabled: 1
-  m_CellSize: {x: 1, y: 1, z: 0}
+  m_CellSize: {x: 0.16, y: 0.16, z: 0}
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
@@ -235,7 +235,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2971334091309080804, guid: 413e75db5ef344e4eb731ee4fa5811af, type: 3}
   m_PrefabInstance: {fileID: 4537321734489538481}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &651035334754337845
+--- !u!114 &2171935581995684731
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
