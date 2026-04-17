@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TitleScene 1.unity
     guid: cef5e517f900caa4aa825a6896f6ec9e
   - enabled: 1
@@ -17,21 +17,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: 008324a1662d30748bb500adcabb8484
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/t1-movement.unity
     guid: 29ef354ab59d4a048989c38131730377
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Tutorial - enemy.unity
     guid: 5c46298f4e04c2648bf25d4febb24b77
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Tutorial 3 collectibles.unity
     guid: c054f7ee99eab6f4594fb98f1d251e5c
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/T4 Old.unity
     guid: ff1ea20f164ff1b4d8287c0ad9c845da
-  - enabled: 1
-    path: Assets/Scenes/Tutorial - full puzzle.unity
-    guid: 9403816517b69ca4197b011f5f8b0780
   - enabled: 1
     path: Assets/Scenes/T1 New.unity
     guid: ddcfc80bf2e34e04f818c9d06f280baa
@@ -44,6 +41,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/T4 New.unity
     guid: 3616a56c8b8831045af7c5321ce5e42c
+  - enabled: 1
+    path: Assets/Scenes/Tutorial - full puzzle.unity
+    guid: 9403816517b69ca4197b011f5f8b0780
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
