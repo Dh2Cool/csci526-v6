@@ -1,0 +1,212 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5632838605938517948
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.y
+      value: -0.8739981
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -1.2826086
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.005
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.182
+      objectReference: {fileID: 0}
+    - target: {fileID: 1918719126399624357, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2280164470142559699, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Name
+      value: Player1 Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 3627204136607908414, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3627204136607908414, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_SpriteTilingProperty.pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3627204136607908414, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 3627204136607908414, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 4113843091440116556, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841095985114641841, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6367560908665664636, guid: 0aeb370b8c52fb64b8c8d0482049f680, type: 3}
+    - target: {fileID: 4841095985114641841, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841095985114641841, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841095985114641841, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 5.0274243
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 4.473472
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4918419364516637810, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5927346230968386263, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.116
+      objectReference: {fileID: 0}
+    - target: {fileID: 5927346230968386263, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.015
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445373120192512660, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Size.x
+      value: 0.26352838
+      objectReference: {fileID: 0}
+    - target: {fileID: 8445373120192512660, guid: 078699139319d5447891d66c093512ee, type: 3}
+      propertyPath: m_Size.y
+      value: 0.05019857
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2280164470142559699, guid: 078699139319d5447891d66c093512ee, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3102988087706548717}
+  m_SourcePrefab: {fileID: 100100000, guid: 078699139319d5447891d66c093512ee, type: 3}
+--- !u!1 &5876943934558700143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2280164470142559699, guid: 078699139319d5447891d66c093512ee, type: 3}
+  m_PrefabInstance: {fileID: 5632838605938517948}
+  m_PrefabAsset: {fileID: 0}
+--- !u!60 &3102988087706548717
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5876943934558700143}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0.26, y: 0.29}
+    newSize: {x: 1.71, y: 1.75}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.13, y: 0.145}
+      - {x: -0.13, y: -0.145}
+      - {x: 0.089999996, y: -0.145}
+      - {x: 0.13, y: -0.085}
+      - {x: 0.13, y: 0.114999995}
+      - {x: 0.12, y: 0.145}
+  m_UseDelaunayMesh: 1
