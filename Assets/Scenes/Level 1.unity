@@ -5000,7 +5000,7 @@ MonoBehaviour:
   bg2: {fileID: 1261740040}
   bg3: {fileID: 2010670675}
   height1: 10
-  height2: 19
+  height2: 20
   fadeSpeed: 2
 --- !u!4 &598948358
 Transform:
@@ -5729,8 +5729,8 @@ MonoBehaviour:
 
     to attach/detach'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b529ae6a39bc74601bba448b2c29d9aa, type: 2}
-  m_sharedMaterial: {fileID: 4388010174833487837, guid: b529ae6a39bc74601bba448b2c29d9aa, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8604,8 +8604,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b529ae6a39bc74601bba448b2c29d9aa, type: 2}
-  m_sharedMaterial: {fileID: 4388010174833487837, guid: b529ae6a39bc74601bba448b2c29d9aa, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -25030,11 +25030,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.26
+      value: -6.46
       objectReference: {fileID: 0}
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.4
+      value: -1.82
       objectReference: {fileID: 0}
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.z
