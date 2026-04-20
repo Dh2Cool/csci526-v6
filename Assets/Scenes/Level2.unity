@@ -3199,9 +3199,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectibleManager
   hasKey: 0
-  totalCollectibles: 56
+  totalCollectibles: 2
   scoreText: {fileID: 901812888}
-  keyPrefab: {fileID: 4932950763262471830, guid: 1f1da8ce2efd542399f1e48768355ef8, type: 3}
+  keyPrefab: {fileID: 1190306366056335757, guid: d0c9b3d68aa09e64fa7b5ca22811ac0c, type: 3}
   spawnHeight: 2
 --- !u!4 &107639349
 Transform:
@@ -19359,11 +19359,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.34
+      value: -11.7
       objectReference: {fileID: 0}
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -11.91
+      value: -23.4
       objectReference: {fileID: 0}
     - target: {fileID: 4396354774763337922, guid: b6ce3acb83181464bbface52ae8ac829, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26195,7 +26195,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 2
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 9
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -26205,7 +26205,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 1
-      m_TileSpriteIndex: 1
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -26215,7 +26215,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 0
+      m_TileSpriteIndex: 3
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -26248,14 +26248,14 @@ Tilemap:
   - m_RefCount: 0
     m_Data: {fileID: 0}
   m_TileSpriteArray:
-  - m_RefCount: 1
-    m_Data: {fileID: 339760456, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 1159728961, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: -137159369, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 339760456, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: -581873540, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 3
@@ -26264,10 +26264,10 @@ Tilemap:
     m_Data: {fileID: 631187461, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 3
     m_Data: {fileID: 829332611, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: 1159728961, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -137159369, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 179149207, guid: c0f6be093d5c6184abfc7e01bec9e641, type: 3}
   - m_RefCount: 1
