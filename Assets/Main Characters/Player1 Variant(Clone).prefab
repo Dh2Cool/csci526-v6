@@ -490,6 +490,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0ccd8a8de1a22a45b0a94e653005cbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  collectSound: {fileID: 0}
   moveSpeed: 6
   jumpForce: 13
   speedMultiplier: 1
@@ -842,7 +843,7 @@ PolygonCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 1f72cc67bd8a237428763964baa264b1, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
