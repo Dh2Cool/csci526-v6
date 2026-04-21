@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Collectible : MonoBehaviour
 {
@@ -31,6 +31,8 @@ public class Collectible : MonoBehaviour
 
         if (player != null)
         {
+            player.PlayCollectSound(); // ✅ ADD THIS LINE
+
             CollectibleManager.Instance.CollectItem();
             Destroy(gameObject);
         }

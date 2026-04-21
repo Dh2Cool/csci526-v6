@@ -5,8 +5,12 @@ public class PressureLever : MonoBehaviour
     public MovingPlatform targetPlatform;
 
     [Header("Lever Sprites")]
-    public Sprite offSprite;   // upright lever
-    public Sprite onSprite;    // pressed / tilted lever
+    public Sprite offSprite;
+    public Sprite onSprite;
+
+    [Header("Sprite Position Fix")]
+    public Vector3 offPosition;
+    public Vector3 onPosition;
 
     private int objectsOnLever = 0;
     private SpriteRenderer sr;
@@ -14,11 +18,8 @@ public class PressureLever : MonoBehaviour
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-
-        if (sr != null && offSprite != null)
-        {
-            sr.sprite = offSprite;
-        }
+        sr.sprite = offSprite;
+        transform.localPosition = offPosition;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -26,13 +27,9 @@ public class PressureLever : MonoBehaviour
         if (other.GetComponent<PlayerController>() != null)
         {
             objectsOnLever++;
-
             targetPlatform.SetLowered(true);
-
-            if (sr != null && onSprite != null)
-            {
-                sr.sprite = onSprite;
-            }
+            sr.sprite = onSprite;
+            transform.localPosition = onPosition;
         }
     }
 
@@ -46,11 +43,8 @@ public class PressureLever : MonoBehaviour
             {
                 objectsOnLever = 0;
                 targetPlatform.SetLowered(false);
-
-                if (sr != null && offSprite != null)
-                {
-                    sr.sprite = offSprite;
-                }
+                sr.sprite = offSprite;
+                transform.localPosition = offPosition;
             }
         }
     }

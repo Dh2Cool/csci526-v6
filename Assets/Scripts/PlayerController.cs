@@ -3,6 +3,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public AudioClip collectSound;
+    private AudioSource audioSource; 
+    
     [Header("Movement")]
     public float moveSpeed = 6f;
     public float jumpForce = 12f;
@@ -42,6 +45,7 @@ public class PlayerController : MonoBehaviour
     {
         CacheComponents();
         ValidateWeapon();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void Start()
@@ -136,7 +140,13 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector2(targetX, rb.linearVelocity.y);
         }
     }
-
+    public void PlayCollectSound()
+    {
+        if (collectSound != null)
+        {
+            audioSource.PlayOneShot(collectSound);
+        }
+    }
     public void SetOnIce(bool state)
     {
         isOnIce = state;
